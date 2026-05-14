@@ -11,6 +11,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { GoldDivider } from "@/components/ui/GoldDivider";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { ProjectImage } from "@/components/ui/ProjectImage";
 import { Reveal, RevealItem } from "@/components/ui/Reveal";
 import { RevealHeading } from "@/components/ui/RevealHeading";
 import { company } from "@/data/company";
@@ -207,13 +208,24 @@ export function Projects() {
                     project.comingSoon ? "opacity-95" : "",
                   )}
                 >
-                  <ImagePlaceholder
-                    aspectRatio="16/11"
-                    muted={project.comingSoon}
-                    reveal
-                    parallax={8}
-                    className="rounded-t-3xl border-b border-accent-gold/15"
-                  />
+                  {project.hasPhoto && !project.comingSoon ? (
+                    <ProjectImage
+                      src={project.image}
+                      alt={`${project.name}, ${project.location}`}
+                      aspectRatio="16/11"
+                      reveal
+                      parallax={8}
+                      className="rounded-t-3xl border-b border-accent-gold/15"
+                    />
+                  ) : (
+                    <ImagePlaceholder
+                      aspectRatio="16/11"
+                      muted={project.comingSoon}
+                      reveal
+                      parallax={8}
+                      className="rounded-t-3xl border-b border-accent-gold/15"
+                    />
+                  )}
 
                   <div className="flex flex-1 flex-col gap-4 px-6 py-6">
                     <span
@@ -284,6 +296,20 @@ export function Projects() {
                           className="overflow-hidden border-t border-accent-gold/25 bg-background/60"
                         >
                           <div className="space-y-5 px-6 py-7 text-sm leading-relaxed text-muted">
+                            {project.hasPhoto ? (
+                              <ProjectImage
+                                src={project.image}
+                                alt={`${project.name}, ${project.location}`}
+                                aspectRatio="16/9"
+                                className="rounded-2xl"
+                              />
+                            ) : (
+                              <ImagePlaceholder
+                                aspectRatio="16/9"
+                                className="rounded-2xl"
+                              />
+                            )}
+
                             <dl className="grid gap-3 sm:grid-cols-2">
                               <div className="space-y-1">
                                 <dt className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent-gold">

@@ -13,6 +13,13 @@ export type Project = {
   slug: string;
   name: string;
   image: string;
+  /**
+   * Owner-confirmed photograph is in place at the `image` path.
+   * Cards/accordions render `ProjectImage` only when this is true;
+   * otherwise they fall back to `ImagePlaceholder` so stale/placeholder
+   * JPGs sitting on disk never reach the UI.
+   */
+  hasPhoto?: boolean;
   location: string;
   status: ProjectStatus;
   isRedevelopment?: boolean;
@@ -29,7 +36,7 @@ export const projects: Project[] = [
   {
     slug: "evergreen-residency",
     name: "Evergreen Residency",
-    image: "/projects/evergreen-residency.jpg", // TODO: replace with enhanced final asset
+    image: "/projects/evergreen-residency.jpg",
     location: "Kalamboli",
     status: "Completed",
     shortDescription:
@@ -38,7 +45,7 @@ export const projects: Project[] = [
   {
     slug: "prayag-galaxy",
     name: "Prayag Galaxy",
-    image: "/projects/prayag-galaxy.jpg", // TODO: replace with enhanced final asset
+    image: "/projects/prayag-galaxy.jpg",
     location: "Panvel",
     status: "Completed",
     shortDescription:
@@ -47,7 +54,7 @@ export const projects: Project[] = [
   {
     slug: "heritage-heights",
     name: "Heritage Heights",
-    image: "/projects/heritage-heights.jpg", // TODO: replace with enhanced final asset
+    image: "/projects/heritage-heights.jpg",
     location: "Roadpali",
     status: "Completed",
     shortDescription:
@@ -56,7 +63,7 @@ export const projects: Project[] = [
   {
     slug: "green-tower",
     name: "Green Tower",
-    image: "/projects/green-tower.jpg", // TODO: replace with enhanced final asset
+    image: "/projects/green-tower.jpg",
     location: "Vichimbe",
     status: "Completed",
     shortDescription:
@@ -65,7 +72,7 @@ export const projects: Project[] = [
   {
     slug: "serene-villas",
     name: "Serene Villas",
-    image: "/projects/serene-villas.jpg", // TODO: replace with enhanced final asset
+    image: "/projects/serene-villas.jpg",
     location: "Panvel",
     status: "Completed",
     shortDescription:
@@ -74,7 +81,8 @@ export const projects: Project[] = [
   {
     slug: "grand-township",
     name: "Grand Township",
-    image: "/projects/hero-aerial.jpg", // TODO: replace with enhanced final asset
+    image: "/projects/grand-township.jpg",
+    hasPhoto: true,
     location: "Adhai Panvel",
     status: "Completed",
     shortDescription:
@@ -83,7 +91,7 @@ export const projects: Project[] = [
   {
     slug: "skyline-one",
     name: "Skyline One",
-    image: "/projects/skyline-one.jpg", // TODO: replace with enhanced final asset
+    image: "/projects/skyline-one.jpg",
     location: "Roadpali",
     status: "Completed",
     shortDescription:
@@ -92,7 +100,7 @@ export const projects: Project[] = [
   {
     slug: "urban-nest",
     name: "Urban Nest",
-    image: "/projects/urban-nest.jpg", // TODO: replace with enhanced final asset
+    image: "/projects/urban-nest.jpg",
     location: "Panvel",
     status: "Completed",
     shortDescription:
@@ -100,17 +108,19 @@ export const projects: Project[] = [
   },
   {
     slug: "the-springs-two",
-    name: "The Springs Two",
-    image: "/projects/the-springs-two.jpg", // TODO: replace with enhanced final asset
+    name: "The Springs 2",
+    image: "/projects/the-springs-two.jpg",
+    hasPhoto: true,
     location: "Roadpali",
     status: "Completed",
     shortDescription:
-      "Phase two of The Springs in Roadpali — bright homes with thoughtful family layouts.", // TODO: confirm with client
+      "Phase 2 of The Springs in Roadpali — bright homes with thoughtful family layouts.", // TODO: confirm with client
   },
   {
     slug: "varona-2",
     name: "Varona 2",
-    image: "/projects/varona-2.jpg", // TODO: replace with enhanced final asset
+    image: "/projects/varona-2.jpg",
+    hasPhoto: true,
     location: "Panvel",
     status: "Completed",
     shortDescription:
@@ -119,7 +129,8 @@ export const projects: Project[] = [
   {
     slug: "eternia",
     name: "Eternia",
-    image: "/projects/eternia.jpg", // TODO: replace with enhanced final asset
+    image: "/projects/eternia.jpg",
+    hasPhoto: true,
     location: "Kalamboli",
     status: "Upcoming",
     isRedevelopment: true,

@@ -24,7 +24,7 @@ const LOCATIONS: Location[] = [
   {
     name: "Roadpali",
     coords: [19.0094, 73.0989],
-    note: "Heritage Heights, Skyline One, The Springs Two.",
+    note: "Heritage Heights, Skyline One, The Springs 2.",
   },
   {
     name: "Kalamboli",
