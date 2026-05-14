@@ -4,8 +4,10 @@
  * - 1 named Upcoming redevelopment project: Eternia (Kalamboli)
  * - 2 anonymous Upcoming redevelopment teasers in Panvel (names not yet revealed)
  *
- * Image paths point to the intended final assets under public/projects/;
- * the live UI renders an ImagePlaceholder until enhanced images are dropped in.
+ * Photos: all 11 named projects have an owner-supplied image in
+ * `public/projects/<slug>.jpg` and render real photos via `ProjectImage`
+ * (gated by `hasPhoto: true`). The 2 anonymous teasers stay on
+ * `ImagePlaceholder` by design.
  */
 export type ProjectStatus = "Completed" | "Ongoing" | "Upcoming";
 
@@ -37,6 +39,7 @@ export const projects: Project[] = [
     slug: "evergreen-residency",
     name: "Evergreen Residency",
     image: "/projects/evergreen-residency.jpg",
+    hasPhoto: true,
     location: "Kalamboli",
     status: "Completed",
     shortDescription:
@@ -46,6 +49,7 @@ export const projects: Project[] = [
     slug: "prayag-galaxy",
     name: "Prayag Galaxy",
     image: "/projects/prayag-galaxy.jpg",
+    hasPhoto: true,
     location: "Panvel",
     status: "Completed",
     shortDescription:
@@ -55,6 +59,7 @@ export const projects: Project[] = [
     slug: "heritage-heights",
     name: "Heritage Heights",
     image: "/projects/heritage-heights.jpg",
+    hasPhoto: true,
     location: "Roadpali",
     status: "Completed",
     shortDescription:
@@ -64,6 +69,7 @@ export const projects: Project[] = [
     slug: "green-tower",
     name: "Green Tower",
     image: "/projects/green-tower.jpg",
+    hasPhoto: true,
     location: "Vichimbe",
     status: "Completed",
     shortDescription:
@@ -73,6 +79,7 @@ export const projects: Project[] = [
     slug: "serene-villas",
     name: "Serene Villas",
     image: "/projects/serene-villas.jpg",
+    hasPhoto: true,
     location: "Panvel",
     status: "Completed",
     shortDescription:
@@ -92,6 +99,7 @@ export const projects: Project[] = [
     slug: "skyline-one",
     name: "Skyline One",
     image: "/projects/skyline-one.jpg",
+    hasPhoto: true,
     location: "Roadpali",
     status: "Completed",
     shortDescription:
@@ -101,6 +109,7 @@ export const projects: Project[] = [
     slug: "urban-nest",
     name: "Urban Nest",
     image: "/projects/urban-nest.jpg",
+    hasPhoto: true,
     location: "Panvel",
     status: "Completed",
     shortDescription:

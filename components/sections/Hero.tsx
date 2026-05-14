@@ -7,8 +7,12 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { Button } from "@/components/ui/Button";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { ProjectImage } from "@/components/ui/ProjectImage";
+import { projects } from "@/data/projects";
 
 const HEADLINE_LINES = ["Crafting Homes.", "Building Legacies."];
+
+const FEATURED_SLUG = "prayag-galaxy";
 
 const STATS = [
   { value: "20+", label: "YEARS" },
@@ -20,6 +24,9 @@ const STATS = [
 export function Hero() {
   const reduce = useReducedMotion();
   const heroRef = useRef<HTMLElement>(null);
+  const featured =
+    projects.find((project) => project.slug === FEATURED_SLUG) ?? projects[0];
+  const featuredMeta = `${featured.location} · ${featured.status}`;
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
@@ -152,7 +159,7 @@ export function Hero() {
             transition={{ duration: 0.95, delay: 0.75, ease: [0.22, 1, 0.36, 1] }}
           >
             <Link
-              aria-label="Featured project: Prayag Galaxy — View details"
+              aria-label={`Featured project: ${featured.name} — View details`}
               className="group relative block overflow-hidden rounded-2xl border border-accent-gold/35 bg-background/60 shadow-[0_32px_80px_rgba(0,0,0,0.6)] backdrop-blur-md"
               data-cursor="grow"
               href="#projects"
@@ -162,7 +169,17 @@ export function Hero() {
               <span aria-hidden className="pointer-events-none absolute right-2.5 top-2.5 z-10 h-5 w-5 border-r border-t border-accent-gold/70" />
 
               <div className="relative overflow-hidden">
-                <ImagePlaceholder aspectRatio="3/4" reveal />
+                {featured.hasPhoto ? (
+                  <ProjectImage
+                    src={featured.image}
+                    alt={`${featured.name}, ${featured.location}`}
+                    aspectRatio="3/4"
+                    reveal
+                    sizes="(min-width: 1280px) 290px, 280px"
+                  />
+                ) : (
+                  <ImagePlaceholder aspectRatio="3/4" reveal />
+                )}
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
               </div>
 
@@ -170,8 +187,8 @@ export function Hero() {
                 <p className="text-[10px] font-semibold uppercase tracking-[0.38em] text-accent-gold">
                   Featured
                 </p>
-                <p className="mt-2 font-serif text-xl leading-tight">Prayag Galaxy</p>
-                <p className="mt-1 text-[12px] text-muted">Panvel · Completed</p>
+                <p className="mt-2 font-serif text-xl leading-tight">{featured.name}</p>
+                <p className="mt-1 text-[12px] text-muted">{featuredMeta}</p>
                 <span className="mt-4 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-accent-gold">
                   View <span aria-hidden>→</span>
                 </span>
