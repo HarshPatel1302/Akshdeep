@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
 import { Button } from "@/components/ui/Button";
+import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 
 const HEADLINE_LINES = ["Crafting Homes.", "Building Legacies."];
 
@@ -32,18 +32,13 @@ export function Hero() {
       className="relative isolate flex min-h-svh flex-col overflow-hidden"
       id="hero"
     >
-      {/* ── Background image with cinematic treatment ── */}
+      {/* ── Background placeholder (final hero image is dropped here later) ── */}
       <div aria-hidden className="absolute inset-0 -z-30 overflow-hidden">
-        <Image
-          priority
-          quality={90}
-          alt=""
-          className="object-cover [filter:grayscale(55%)_contrast(1.1)_brightness(0.52)]"
-          decoding="sync"
+        <ImagePlaceholder
+          aspectRatio="auto"
           fill
-          sizes="100vw"
-          src="/projects/hero-aerial.jpg"
-          style={reduce ? {} : { animation: "kenburns 24s ease-in-out infinite alternate" }}
+          hideLabel
+          className="rounded-none ring-0"
         />
         {/* Gold duotone tint */}
         <div
@@ -156,15 +151,9 @@ export function Hero() {
               <span aria-hidden className="pointer-events-none absolute left-2.5 top-2.5 z-10 h-5 w-5 border-l border-t border-accent-gold/70" />
               <span aria-hidden className="pointer-events-none absolute right-2.5 top-2.5 z-10 h-5 w-5 border-r border-t border-accent-gold/70" />
 
-              <div className="relative aspect-[3/4] overflow-hidden">
-                <Image
-                  alt="Prayag Galaxy, Kharghar"
-                  className="object-cover transition duration-700 group-hover:scale-105"
-                  fill
-                  sizes="280px"
-                  src="/projects/prayag-galaxy.jpg"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+              <div className="relative overflow-hidden">
+                <ImagePlaceholder aspectRatio="3/4" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
               </div>
 
               <div className="p-5">
@@ -172,7 +161,7 @@ export function Hero() {
                   Featured
                 </p>
                 <p className="mt-2 font-serif text-xl leading-tight">Prayag Galaxy</p>
-                <p className="mt-1 text-[12px] text-muted">Kharghar · Completed</p>
+                <p className="mt-1 text-[12px] text-muted">Panvel · Completed</p>
                 <span className="mt-4 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-accent-gold">
                   View <span aria-hidden>→</span>
                 </span>

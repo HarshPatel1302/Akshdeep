@@ -9,6 +9,7 @@ import { useEnquiry } from "@/components/contact/EnquiryContext";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { GoldDivider } from "@/components/ui/GoldDivider";
+import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { company } from "@/data/company";
 import { contactProjectSlugs } from "@/lib/contact-schema";
 import { projects, type Project, type ProjectStatus } from "@/data/projects";
@@ -31,25 +32,6 @@ function badgeLabel(project: Project): string {
   if (project.isRedevelopment) return "Upcoming · Redevelopment";
   if (project.status === "Upcoming") return "Upcoming";
   return project.status;
-}
-
-function PlaceholderImage({ muted }: { muted?: boolean }) {
-  return (
-    <div
-      aria-hidden
-      className={cn(
-        "relative w-full overflow-hidden rounded-t-3xl border-b border-accent-gold/15 bg-surface-2",
-        muted ? "opacity-70" : "",
-      )}
-      style={{ aspectRatio: "16 / 11" }}
-    >
-      <div className="absolute inset-0 grid place-items-center">
-        <span className="font-accent text-[13px] italic tracking-[0.04em] text-muted/80">
-          Image coming soon
-        </span>
-      </div>
-    </div>
-  );
 }
 
 export function Projects() {
@@ -216,7 +198,11 @@ export function Projects() {
                     project.comingSoon ? "opacity-95" : "",
                   )}
                 >
-                  <PlaceholderImage muted={project.comingSoon} />
+                  <ImagePlaceholder
+                    aspectRatio="16/11"
+                    muted={project.comingSoon}
+                    className="rounded-t-3xl border-b border-accent-gold/15"
+                  />
 
                   <div className="flex flex-1 flex-col gap-4 px-6 py-6">
                     <span
