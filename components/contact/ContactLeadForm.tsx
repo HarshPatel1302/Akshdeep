@@ -1,12 +1,13 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/Button";
-import { contactSchema, type ContactPayload } from "@/lib/contact-schema";
+import { useEnquiry } from "@/components/contact/EnquiryContext";
+import { contactProjectSlugs, contactSchema, type ContactPayload } from "@/lib/contact-schema";
 import { projects } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
@@ -14,20 +15,29 @@ type Props = {
   lockedProjectSlug?: string;
 };
 
+const NAMED_SLUG_SET = new Set<string>(contactProjectSlugs);
+
 export function ContactLeadForm({ lockedProjectSlug }: Props) {
   const [submitting, setSubmitting] = useState(false);
-
-  const defaultSlug = lockedProjectSlug ?? projects[0]?.slug ?? projects[projects.length - 1]?.slug;
+  const { pendingSlug, consume } = useEnquiry();
 
   const selectableProjects = useMemo(
-    () => (lockedProjectSlug ? projects.filter((project) => project.slug === lockedProjectSlug) : projects),
+    () =>
+      lockedProjectSlug
+        ? projects.filter((project) => project.slug === lockedProjectSlug)
+        : projects.filter((project) => NAMED_SLUG_SET.has(project.slug)),
     [lockedProjectSlug],
   );
+
+  const defaultSlug =
+    lockedProjectSlug ?? selectableProjects[0]?.slug ?? contactProjectSlugs[0];
 
   const {
     register,
     handleSubmit,
     reset,
+    setValue,
+    setFocus,
     formState: { errors },
   } = useForm<ContactPayload>({
     resolver: zodResolver(contactSchema),
@@ -39,6 +49,28 @@ export function ContactLeadForm({ lockedProjectSlug }: Props) {
       projectSlug: defaultSlug,
     },
   });
+
+  const lastAppliedSlug = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!pendingSlug) return;
+    if (!NAMED_SLUG_SET.has(pendingSlug)) {
+      consume();
+      return;
+    }
+    if (lastAppliedSlug.current === pendingSlug) return;
+
+    lastAppliedSlug.current = pendingSlug;
+    setValue("projectSlug", pendingSlug, { shouldValidate: false });
+
+    const focusTimer = window.setTimeout(() => {
+      setFocus("fullName");
+    }, 350);
+
+    consume();
+
+    return () => window.clearTimeout(focusTimer);
+  }, [pendingSlug, consume, setValue, setFocus]);
 
   async function onSubmit(values: ContactPayload) {
     setSubmitting(true);
@@ -63,7 +95,7 @@ export function ContactLeadForm({ lockedProjectSlug }: Props) {
         throw new Error("Validation failed");
       }
 
-      toast.success("Thank you — our concierge desk will reply shortly.");
+      toast.success("Thank you — we will get back to you the same day.");
 
       reset({
         email: "",
@@ -73,16 +105,22 @@ export function ContactLeadForm({ lockedProjectSlug }: Props) {
         projectSlug: lockedProjectSlug ?? payload.projectSlug,
       });
     } catch {
-      toast.error("Unable to submit right now. Please retry.");
+      toast.error("Unable to submit right now. Please try again.");
     } finally {
       setSubmitting(false);
     }
   }
 
+  const inputClass =
+    "mt-2 min-h-[44px] w-full rounded-2xl border border-border bg-background px-5 py-3 text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-accent-gold";
+
   return (
     <form className={cn("space-y-6")} noValidate onSubmit={handleSubmit(onSubmit)}>
       <div>
-        <label className="text-[11px] font-semibold uppercase tracking-[0.24em] text-muted" htmlFor="full-name">
+        <label
+          className="text-[11px] font-semibold uppercase tracking-[0.24em] text-muted"
+          htmlFor="full-name"
+        >
           Full Name
         </label>
         <input
@@ -90,13 +128,18 @@ export function ContactLeadForm({ lockedProjectSlug }: Props) {
           {...register("fullName")}
           autoComplete="name"
           aria-invalid={Boolean(errors.fullName)}
-          className="mt-2 min-h-[44px] w-full rounded-2xl border border-border px-5 py-3 text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-accent-gold"
+          className={inputClass}
         />
-        {errors.fullName?.message ? <p className="mt-2 text-sm text-red-300">{errors.fullName.message}</p> : null}
+        {errors.fullName?.message ? (
+          <p className="mt-2 text-sm text-red-300">{errors.fullName.message}</p>
+        ) : null}
       </div>
 
       <div>
-        <label className="text-[11px] font-semibold uppercase tracking-[0.24em] text-muted" htmlFor="phone-number">
+        <label
+          className="text-[11px] font-semibold uppercase tracking-[0.24em] text-muted"
+          htmlFor="phone-number"
+        >
           Phone
         </label>
         <input
@@ -108,7 +151,7 @@ export function ContactLeadForm({ lockedProjectSlug }: Props) {
           maxLength={10}
           placeholder="XXXXXXXXXX"
           type="tel"
-          className="mt-2 min-h-[44px] w-full rounded-2xl border border-border px-5 py-3 text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-accent-gold"
+          className={inputClass}
         />
         {errors.phone?.message ? (
           <p className="mt-2 text-sm text-red-300" role="alert">
@@ -118,7 +161,10 @@ export function ContactLeadForm({ lockedProjectSlug }: Props) {
       </div>
 
       <div>
-        <label className="text-[11px] font-semibold uppercase tracking-[0.24em] text-muted" htmlFor="email-address">
+        <label
+          className="text-[11px] font-semibold uppercase tracking-[0.24em] text-muted"
+          htmlFor="email-address"
+        >
           Email
         </label>
         <input
@@ -128,13 +174,18 @@ export function ContactLeadForm({ lockedProjectSlug }: Props) {
           autoComplete="email"
           inputMode="email"
           type="email"
-          className="mt-2 min-h-[44px] w-full rounded-2xl border border-border px-5 py-3 text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-accent-gold"
+          className={inputClass}
         />
-        {errors.email?.message ? <p className="mt-2 text-sm text-red-300">{errors.email.message}</p> : null}
+        {errors.email?.message ? (
+          <p className="mt-2 text-sm text-red-300">{errors.email.message}</p>
+        ) : null}
       </div>
 
       <div>
-        <label className="text-[11px] font-semibold uppercase tracking-[0.24em] text-muted" htmlFor="project-choice">
+        <label
+          className="text-[11px] font-semibold uppercase tracking-[0.24em] text-muted"
+          htmlFor="project-choice"
+        >
           Project Interested In
         </label>
         <select
@@ -142,7 +193,7 @@ export function ContactLeadForm({ lockedProjectSlug }: Props) {
           {...register("projectSlug")}
           aria-disabled={Boolean(lockedProjectSlug)}
           disabled={Boolean(lockedProjectSlug)}
-          className="mt-2 min-h-[44px] w-full rounded-2xl border border-border bg-background px-5 py-3 text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-accent-gold disabled:opacity-85"
+          className={cn(inputClass, "disabled:opacity-85")}
         >
           {selectableProjects.map((project) => (
             <option key={project.slug} value={project.slug}>
@@ -150,11 +201,16 @@ export function ContactLeadForm({ lockedProjectSlug }: Props) {
             </option>
           ))}
         </select>
-        {errors.projectSlug?.message ? <p className="mt-2 text-sm text-red-300">{errors.projectSlug.message}</p> : null}
+        {errors.projectSlug?.message ? (
+          <p className="mt-2 text-sm text-red-300">{errors.projectSlug.message}</p>
+        ) : null}
       </div>
 
       <div>
-        <label className="text-[11px] font-semibold uppercase tracking-[0.24em] text-muted" htmlFor="message-copy">
+        <label
+          className="text-[11px] font-semibold uppercase tracking-[0.24em] text-muted"
+          htmlFor="message-copy"
+        >
           Message
         </label>
         <textarea
@@ -162,7 +218,7 @@ export function ContactLeadForm({ lockedProjectSlug }: Props) {
           {...register("message")}
           aria-invalid={Boolean(errors.message)}
           rows={6}
-          className="mt-2 min-h-[160px] w-full rounded-[28px] border border-border px-5 py-4 text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-accent-gold"
+          className={cn(inputClass, "min-h-[160px] rounded-[28px] py-4")}
         />
         {errors.message?.message ? (
           <p className="mt-2 text-sm text-red-300" role="alert">

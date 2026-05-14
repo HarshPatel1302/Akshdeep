@@ -1,5 +1,6 @@
 import dynamic from "next/dynamic";
 
+import { EnquiryProvider } from "@/components/contact/EnquiryContext";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Hero } from "@/components/sections/Hero";
@@ -29,17 +30,19 @@ const LocationsMap = dynamic(
 
 export default function HomePage() {
   return (
-    <div className="bg-background text-foreground">
-      <Hero />
-      <MarqueeStrip />
-      <About />
-      <Projects />
-      <WhyChooseUs features={features} />
-      <Stats />
-      <Process />
-      <Testimonials items={testimonials} />
-      <LocationsMap />
-      <Contact />
-    </div>
+    <EnquiryProvider>
+      <div className="bg-background text-foreground">
+        <Hero />
+        <MarqueeStrip />
+        <About />
+        <Projects />
+        <WhyChooseUs features={features} />
+        <Stats />
+        <Process />
+        <Testimonials items={testimonials} />
+        <LocationsMap />
+        <Contact />
+      </div>
+    </EnquiryProvider>
   );
 }

@@ -1,193 +1,151 @@
 /**
- * Client note: Only "Prayag Galaxy" is confirmed from on-site signage.
- * The other seven project names are placeholders — update `name` and `slug`
- * together when rebranding slugs remain URL-safe (lowercase-hyphenated).
+ * Final project list — owner-confirmed.
+ * - 10 Completed deliveries across Panvel, Roadpali, Kalamboli, Vichimbe, Adhai Panvel
+ * - 1 named Upcoming redevelopment project: Eternia (Kalamboli)
+ * - 2 anonymous Upcoming redevelopment teasers in Panvel (names not yet revealed)
+ *
+ * Image paths point to the intended final assets under public/projects/;
+ * the live UI renders an ImagePlaceholder until enhanced images are dropped in.
  */
+export type ProjectStatus = "Completed" | "Ongoing" | "Upcoming";
+
 export type Project = {
   slug: string;
   name: string;
   image: string;
   location: string;
-  configurations: string[];
-  status: "Completed" | "Ongoing" | "Upcoming";
-  year: number;
-  units: number;
-  amenities: string[];
-  shortDescription: string;
-  highlights: string[];
+  status: ProjectStatus;
+  isRedevelopment?: boolean;
+  comingSoon?: boolean;
+  configurations?: string[];
+  year?: number;
+  units?: number;
+  amenities?: string[];
+  shortDescription?: string;
+  highlights?: string[];
 };
-
-const commonAmenities = [
-  "24x7 Security",
-  "Power Backup",
-  "Premium Lobby",
-  "Landscaped Gardens",
-];
 
 export const projects: Project[] = [
   {
-    slug: "akshdeep-evergreen-residency",
-    name: "Akshdeep Evergreen Residency",
-    image: "/projects/evergreen-residency.jpg",
-    location: "Kharghar Sector 35, Navi Mumbai",
-    configurations: ["1 BHK", "2 BHK", "3 BHK"],
+    slug: "evergreen-residency",
+    name: "Evergreen Residency",
+    image: "/projects/evergreen-residency.jpg", // TODO: replace with enhanced final asset
+    location: "Kalamboli",
     status: "Completed",
-    year: 2019,
-    units: 220,
-    amenities: [
-      "Clubhouse",
-      "Children's Play Area",
-      "Walking Track",
-      "Vastu Compliant Layouts",
-      ...commonAmenities,
-    ],
     shortDescription:
-      "A landscaped township podium with twin residential wings framing serene garden courts.",
-    highlights: ["Wide decks", "Podium landscaping", "Double-height lobby"],
+      "A landscaped residential project in Kalamboli with garden courts and family-first layouts.", // TODO: confirm with client
   },
   {
     slug: "prayag-galaxy",
     name: "Prayag Galaxy",
-    image: "/projects/prayag-galaxy.jpg",
-    location: "Kharghar Sector 7, Navi Mumbai",
-    configurations: ["1 BHK", "2 BHK"],
+    image: "/projects/prayag-galaxy.jpg", // TODO: replace with enhanced final asset
+    location: "Panvel",
     status: "Completed",
-    year: 2018,
-    units: 180,
-    amenities: [
-      "Rooftop Lounge",
-      "Swimming Pool",
-      "Fitness Zone",
-      "Vastu Compliant Layouts",
-      ...commonAmenities,
-    ],
     shortDescription:
-      "Elevated skyline living minutes from essentials with crisp contemporary lines.",
-    highlights: ["Strong rental demand", "Efficient layouts", "High-speed lifts"],
+      "Modern apartments in Panvel — clean lines, efficient plans, close to daily essentials.", // TODO: confirm with client
   },
   {
-    slug: "heritage-heights-akshdeep",
-    name: "Akshdeep Heritage Heights",
-    image: "/projects/heritage-heights.jpg",
-    location: "Panvel, Navi Mumbai",
-    configurations: ["2 BHK", "3 BHK"],
-    status: "Ongoing",
-    year: 2025,
-    units: 140,
-    amenities: [
-      "Clubhouse",
-      "Indoor Games",
-      "Co-working Lounge",
-      "Vastu Compliant Layouts",
-      ...commonAmenities,
-    ],
+    slug: "heritage-heights",
+    name: "Heritage Heights",
+    image: "/projects/heritage-heights.jpg", // TODO: replace with enhanced final asset
+    location: "Roadpali",
+    status: "Completed",
     shortDescription:
-      "Classical detailing meets modern balconies for families seeking timeless curb appeal.",
-    highlights: ["Corner units", "Cross ventilation", "Private sit-outs"],
+      "Heritage Heights in Roadpali — classic facade detailing with light-filled apartments.", // TODO: confirm with client
   },
   {
-    slug: "akshdeep-green-tower",
-    name: "Akshdeep Green Tower",
-    image: "/projects/green-tower.jpg",
-    location: "Taloja, Navi Mumbai",
-    configurations: ["1 BHK", "2 BHK"],
-    status: "Ongoing",
-    year: 2026,
-    units: 260,
-    amenities: [
-      "Sky Garden",
-      "Fitness Studio",
-      "Parking Stack",
-      "Vastu Compliant Layouts",
-      ...commonAmenities,
-    ],
+    slug: "green-tower",
+    name: "Green Tower",
+    image: "/projects/green-tower.jpg", // TODO: replace with enhanced final asset
+    location: "Vichimbe",
+    status: "Completed",
     shortDescription:
-      "A slim vertical tower weaving greenery into each level for quieter city living.",
-    highlights: ["Green balconies", "High-speed elevators", "EV-ready parking"],
+      "A landscaped tower in Vichimbe focused on greenery, light, and easy commuter access.", // TODO: confirm with client
   },
   {
-    slug: "akshdeep-serene-villas",
-    name: "Akshdeep Serene Villas",
-    image: "/projects/serene-villas.jpg",
-    location: "Kalamboli, Navi Mumbai",
-    configurations: ["3 BHK", "Duplex Villas"],
+    slug: "serene-villas",
+    name: "Serene Villas",
+    image: "/projects/serene-villas.jpg", // TODO: replace with enhanced final asset
+    location: "Panvel",
+    status: "Completed",
+    shortDescription:
+      "Quiet low-rise villas in Panvel with private courts and a calm neighbourhood scale.", // TODO: confirm with client
+  },
+  {
+    slug: "grand-township",
+    name: "Grand Township",
+    image: "/projects/hero-aerial.jpg", // TODO: replace with enhanced final asset
+    location: "Adhai Panvel",
+    status: "Completed",
+    shortDescription:
+      "A master-planned community in Adhai Panvel with shared amenities and wide internal roads.", // TODO: confirm with client
+  },
+  {
+    slug: "skyline-one",
+    name: "Skyline One",
+    image: "/projects/skyline-one.jpg", // TODO: replace with enhanced final asset
+    location: "Roadpali",
+    status: "Completed",
+    shortDescription:
+      "A tall residential tower in Roadpali with skyline views and high-speed lifts.", // TODO: confirm with client
+  },
+  {
+    slug: "urban-nest",
+    name: "Urban Nest",
+    image: "/projects/urban-nest.jpg", // TODO: replace with enhanced final asset
+    location: "Panvel",
+    status: "Completed",
+    shortDescription:
+      "Compact, well-planned apartments in Panvel designed for commuters and young families.", // TODO: confirm with client
+  },
+  {
+    slug: "the-springs-two",
+    name: "The Springs Two",
+    image: "/projects/the-springs-two.jpg", // TODO: replace with enhanced final asset
+    location: "Roadpali",
+    status: "Completed",
+    shortDescription:
+      "Phase two of The Springs in Roadpali — bright homes with thoughtful family layouts.", // TODO: confirm with client
+  },
+  {
+    slug: "varona-2",
+    name: "Varona 2",
+    image: "/projects/varona-2.jpg", // TODO: replace with enhanced final asset
+    location: "Panvel",
+    status: "Completed",
+    shortDescription:
+      "Varona 2 in Panvel — comfortable family apartments close to daily essentials.", // TODO: confirm with client
+  },
+  {
+    slug: "eternia",
+    name: "Eternia",
+    image: "/projects/eternia.jpg", // TODO: replace with enhanced final asset
+    location: "Kalamboli",
     status: "Upcoming",
-    year: 2027,
-    units: 64,
-    amenities: [
-      "Private Landscaped Courts",
-      "Clubhouse",
-      "Tennis Practice Wall",
-      "Vastu Compliant Layouts",
-      ...commonAmenities,
-    ],
+    isRedevelopment: true,
     shortDescription:
-      "Low-rise boutique villas capped with warm pitched roofs — quiet neighbourhood scale.",
-    highlights: ["Garden-facing decks", "Double-height lounge", "Branded fittings"],
+      "Eternia in Kalamboli is our upcoming redevelopment project. Construction work has already begun.", // TODO: confirm with client
   },
   {
-    slug: "grand-township-akshdeep",
-    name: "Akshdeep Grand Township",
-    image: "/projects/hero-aerial.jpg",
-    location: "Kamothe, Navi Mumbai",
-    configurations: ["1 BHK", "2 BHK", "3 BHK", "Penthouses"],
-    status: "Ongoing",
-    year: 2026,
-    units: 900,
-    amenities: [
-      "Olympic-length Pool",
-      "Sports Arenas",
-      "Retail Piazza",
-      "Walking Boulevard",
-      "Vastu Compliant Layouts",
-      ...commonAmenities,
-    ],
-    shortDescription:
-      "A master-planned spread with clubhouse, water features, and wide internal roads.",
-    highlights: ["Integrated township", "Club lifestyle", "Future Metro link"],
-  },
-  {
-    slug: "akshdeep-skyline-one",
-    name: "Akshdeep Skyline One",
-    image: "/projects/skyline-one.jpg",
-    location: "Ulwe, Navi Mumbai",
-    configurations: ["2 BHK", "3 BHK"],
-    status: "Ongoing",
-    year: 2026,
-    units: 190,
-    amenities: [
-      "Infinity Lap Pool",
-      "Sky Observatory",
-      "Fitness Hub",
-      "Vastu Compliant Layouts",
-      ...commonAmenities,
-    ],
-    shortDescription:
-      "A sculpted glass tower signalling the skyline of Navi Mumbai’s emerging corridors.",
-    highlights: ["River-view decks", "High ceilings", "Curated amenities"],
-  },
-  {
-    slug: "urban-nest-akshdeep",
-    name: "Akshdeep Urban Nest",
-    image: "/projects/urban-nest.jpg",
-    location: "New Panvel, Navi Mumbai",
-    configurations: ["1 BHK", "2 BHK"],
+    slug: "upcoming-panvel-1",
+    name: "New Launch — Coming Soon",
+    image: "/projects/upcoming-panvel-1.jpg", // TODO: replace with enhanced final asset
+    location: "Panvel",
     status: "Upcoming",
-    year: 2027,
-    units: 210,
-    amenities: [
-      "Rooftop Party Deck",
-      "Co-working Pods",
-      "EV Charging",
-      "Vastu Compliant Layouts",
-      ...commonAmenities,
-    ],
+    isRedevelopment: true,
+    comingSoon: true,
     shortDescription:
-      "A crisp white-and-charcoal tower optimised for commuters and compact luxury.",
-    highlights: ["Metro connectivity focus", "Balconies in every apartment", "Low maintenance"],
+      "A new redevelopment project in Panvel. The name will be announced soon — stay tuned for updates.",
+  },
+  {
+    slug: "upcoming-panvel-2",
+    name: "New Launch — Coming Soon",
+    image: "/projects/upcoming-panvel-2.jpg", // TODO: replace with enhanced final asset
+    location: "Panvel",
+    status: "Upcoming",
+    isRedevelopment: true,
+    comingSoon: true,
+    shortDescription:
+      "A new redevelopment project in Panvel. The name will be announced soon — stay tuned for updates.",
   },
 ];
-
-export function getProjectBySlug(slug: string): Project | undefined {
-  return projects.find((project) => project.slug === slug);
-}
