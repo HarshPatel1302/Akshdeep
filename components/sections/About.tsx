@@ -158,7 +158,7 @@ export function About() {
               </div>
 
               <div className="space-y-3">
-                <p className="font-accent text-xl italic leading-relaxed text-foreground/90">
+                <p className="font-accent text-xl italic leading-relaxed text-foreground opacity-90">
                   Every site we run reports up to the founder daily. The detail you see on-site is
                   the detail he signs off.
                 </p>

@@ -51,7 +51,7 @@ export function ImagePlaceholder({
 
       {!hideLabel ? (
         <span className="pointer-events-none absolute inset-0 grid place-items-center">
-          <span className="font-accent text-[13px] italic tracking-[0.04em] text-muted/80">
+          <span className="font-accent text-[13px] italic tracking-[0.04em] text-muted opacity-80">
             {label}
           </span>
         </span>

@@ -287,20 +287,20 @@ export function Projects() {
                                 <dt className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent-gold">
                                   Status
                                 </dt>
-                                <dd className="text-foreground/90">{badgeLabel(project)}</dd>
+                                <dd className="text-foreground opacity-90">{badgeLabel(project)}</dd>
                               </div>
                               <div className="space-y-1">
                                 <dt className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent-gold">
                                   Location
                                 </dt>
-                                <dd className="text-foreground/90">{project.location}</dd>
+                                <dd className="text-foreground opacity-90">{project.location}</dd>
                               </div>
                               {typeof project.year === "number" ? (
                                 <div className="space-y-1">
                                   <dt className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent-gold">
                                     Year
                                   </dt>
-                                  <dd className="text-foreground/90">{project.year}</dd>
+                                  <dd className="text-foreground opacity-90">{project.year}</dd>
                                 </div>
                               ) : null}
                               {typeof project.units === "number" ? (
@@ -308,7 +308,7 @@ export function Projects() {
                                   <dt className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent-gold">
                                     Units
                                   </dt>
-                                  <dd className="text-foreground/90">{project.units}</dd>
+                                  <dd className="text-foreground opacity-90">{project.units}</dd>
                                 </div>
                               ) : null}
                             </dl>

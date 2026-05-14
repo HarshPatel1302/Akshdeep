@@ -187,7 +187,7 @@ export function Hero() {
         >
           {!reduce ? (
             <>
-              <span className="mb-2 rotate-90 text-[9px] font-semibold tracking-[0.38em] text-muted/70">
+              <span className="mb-2 rotate-90 text-[9px] font-semibold tracking-[0.38em] text-muted opacity-70">
                 SCROLL
               </span>
               <motion.span

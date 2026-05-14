@@ -36,9 +36,3 @@ export const contactSchema = z.object({
 });
 
 export type ContactPayload = z.infer<typeof contactSchema>;
-
-export const contactCtaSchema = z.object({
-  email: z.string().trim().email("Enter a valid email address"),
-});
-
-export type ContactCtaPayload = z.infer<typeof contactCtaSchema>;

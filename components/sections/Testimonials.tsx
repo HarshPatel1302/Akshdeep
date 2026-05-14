@@ -106,7 +106,7 @@ export function Testimonials({ items }: Props) {
 
               <div className="relative z-10 space-y-5">
                 <Stars />
-                <p className="text-[15px] leading-relaxed text-foreground/90">
+                <p className="text-[15px] leading-relaxed text-foreground opacity-90">
                   &ldquo;{item.quote}&rdquo;
                 </p>
                 <footer className="space-y-1 border-t border-white/8 pt-5 text-sm text-muted">
