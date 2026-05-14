@@ -1,0 +1,26 @@
+export const company = {
+  name: "Akshdeep Builder & Developer",
+  shortName: "AKSHDEEP",
+  tagline: "Crafting Homes. Building Legacies.",
+  founded: 2003,
+  director: "Dinesh Choudhary",
+  directorRole: "Founder & Managing Director",
+  address: {
+    line1: "Hiranandani Building",
+    line2: "Office No. 17, Plot No. 20/22",
+    line3: "Sector 7, Kharghar",
+    city: "Navi Mumbai",
+    state: "Maharashtra",
+    country: "India",
+    pincode: "410210",
+  },
+  phones: ["+91 98191 31072", "+91 93213 31072"],
+  email: "dineshkalavidi@gmail.com",
+  hours: "Mon – Sat · 10:00 AM – 7:00 PM",
+  social: {
+    facebook: "#",
+    instagram: "#",
+    linkedin: "#",
+    youtube: "#",
+  },
+} as const;
