@@ -5,12 +5,13 @@ import { motion } from "framer-motion";
 
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { GoldDivider } from "@/components/ui/GoldDivider";
+import { Reveal, RevealItem } from "@/components/ui/Reveal";
+import { RevealHeading } from "@/components/ui/RevealHeading";
+import { projects } from "@/data/projects";
 
 type Location = {
   name: string;
   coords: [number, number];
-  count: number;
-  upcoming?: number;
   note: string;
 };
 
@@ -18,36 +19,42 @@ const LOCATIONS: Location[] = [
   {
     name: "Panvel",
     coords: [18.9894, 73.1175],
-    count: 5,
-    upcoming: 2,
-    note: "Largest delivery footprint — 5 completed homes and 2 upcoming redevelopment projects.",
+    note: "Largest delivery footprint — 4 completed homes and 2 upcoming redevelopment projects.",
   },
   {
     name: "Roadpali",
     coords: [19.0094, 73.0989],
-    count: 3,
     note: "Heritage Heights, Skyline One, The Springs Two.",
   },
   {
     name: "Kalamboli",
     coords: [19.0333, 73.1],
-    count: 1,
-    upcoming: 1,
     note: "Evergreen Residency, plus Eternia (upcoming redevelopment).",
   },
   {
     name: "Vichimbe",
     coords: [19.022, 73.128],
-    count: 1,
     note: "Green Tower.",
   },
   {
     name: "Adhai Panvel",
     coords: [18.974, 73.095],
-    count: 1,
     note: "Grand Township.",
   },
 ];
+
+type LocationCounts = { completed: number; upcoming: number };
+
+const countsByLocation = projects.reduce<Record<string, LocationCounts>>((acc, project) => {
+  const bucket = (acc[project.location] ??= { completed: 0, upcoming: 0 });
+  if (project.status === "Completed") bucket.completed += 1;
+  else if (project.status === "Upcoming") bucket.upcoming += 1;
+  return acc;
+}, {});
+
+function countsFor(name: string): LocationCounts {
+  return countsByLocation[name] ?? { completed: 0, upcoming: 0 };
+}
 
 const NAVI_MUMBAI_CENTER: [number, number] = [19.0, 73.08];
 
@@ -96,32 +103,36 @@ export function LocationsMap() {
           />
           <ZoomControl position="bottomright" />
 
-          {LOCATIONS.map((loc) => (
-            <CircleMarker
-              center={loc.coords}
-              key={loc.name}
-              pathOptions={{
-                color: loc.count > 0 ? "#C9A961" : "#9AA3B2",
-                fillColor: loc.count > 0 ? "#C9A961" : "transparent",
-                fillOpacity: 0.45,
-                weight: 2,
-              }}
-              radius={loc.count > 0 ? 10 + loc.count * 2 : 7}
-            >
-              <Tooltip direction="top" offset={[0, -8]} opacity={1}>
-                <strong>{loc.name}</strong>
-                <br />
-                {loc.count} completed
-                {loc.upcoming ? ` · ${loc.upcoming} upcoming` : ""}
-              </Tooltip>
-              <Popup>
-                <div style={{ fontSize: 13 }}>
+          {LOCATIONS.map((loc) => {
+            const { completed, upcoming } = countsFor(loc.name);
+            const hasAny = completed + upcoming > 0;
+            return (
+              <CircleMarker
+                center={loc.coords}
+                key={loc.name}
+                pathOptions={{
+                  color: hasAny ? "#C9A961" : "#9AA3B2",
+                  fillColor: hasAny ? "#C9A961" : "transparent",
+                  fillOpacity: 0.45,
+                  weight: 2,
+                }}
+                radius={hasAny ? 10 + (completed + upcoming) * 2 : 7}
+              >
+                <Tooltip direction="top" offset={[0, -8]} opacity={1}>
                   <strong>{loc.name}</strong>
-                  <p style={{ margin: "4px 0 0", fontSize: 11, color: "#9aa3b2" }}>{loc.note}</p>
-                </div>
-              </Popup>
-            </CircleMarker>
-          ))}
+                  <br />
+                  {completed} completed
+                  {upcoming ? ` · ${upcoming} upcoming` : ""}
+                </Tooltip>
+                <Popup>
+                  <div style={{ fontSize: 13 }}>
+                    <strong>{loc.name}</strong>
+                    <p style={{ margin: "4px 0 0", fontSize: 11, color: "#9aa3b2" }}>{loc.note}</p>
+                  </div>
+                </Popup>
+              </CircleMarker>
+            );
+          })}
         </MapContainer>
       );
 
@@ -142,40 +153,49 @@ export function LocationsMap() {
 
           {/* ── Left: context copy + project list ── */}
           <div className="space-y-8">
-            <div className="space-y-4">
-              <Eyebrow>09 — Where we build</Eyebrow>
-              <h2
+            <Reveal stagger className="space-y-4">
+              <RevealItem>
+                <Eyebrow>09 — Where we build</Eyebrow>
+              </RevealItem>
+              <RevealHeading
+                as="h2"
                 className="font-serif text-[clamp(2rem,4vw,3.45rem)] leading-tight"
                 id="locations-heading"
-              >
-                Built across Navi Mumbai.
-              </h2>
-              <GoldDivider />
-              <p className="leading-relaxed text-muted">
-                From our head office in Kharghar, we have delivered homes across Panvel, Roadpali,
-                Kalamboli, Vichimbe and Adhai Panvel. Three more redevelopment projects are now
-                underway.
-              </p>
-            </div>
+                text="Built across Navi Mumbai."
+              />
+              <RevealItem>
+                <GoldDivider />
+              </RevealItem>
+              <RevealItem>
+                <p className="leading-relaxed text-muted">
+                  From our head office in Kharghar, we have delivered homes across Panvel, Roadpali,
+                  Kalamboli, Vichimbe and Adhai Panvel. Three more redevelopment projects are now
+                  underway.
+                </p>
+              </RevealItem>
+            </Reveal>
 
             <ul className="space-y-0">
-              {LOCATIONS.map((l, i) => (
-                <li
-                  className="flex items-baseline justify-between border-b border-border/50 py-3 last:border-transparent"
-                  key={l.name}
-                >
-                  <span className="font-medium text-foreground">
-                    <span className="mr-3 text-[10px] text-muted tabular-nums">
-                      {String(i + 1).padStart(2, "0")}
+              {LOCATIONS.map((l, i) => {
+                const { completed, upcoming } = countsFor(l.name);
+                return (
+                  <li
+                    className="flex items-baseline justify-between border-b border-border/50 py-3 last:border-transparent"
+                    key={l.name}
+                  >
+                    <span className="font-medium text-foreground">
+                      <span className="mr-3 text-[10px] text-muted tabular-nums">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      {l.name}
                     </span>
-                    {l.name}
-                  </span>
-                  <span className="tabular-nums text-accent-gold">
-                    {l.count}&nbsp;completed
-                    {l.upcoming ? ` · ${l.upcoming} upcoming` : ""}
-                  </span>
-                </li>
-              ))}
+                    <span className="tabular-nums text-accent-gold">
+                      {completed}&nbsp;completed
+                      {upcoming ? ` · ${upcoming} upcoming` : ""}
+                    </span>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 

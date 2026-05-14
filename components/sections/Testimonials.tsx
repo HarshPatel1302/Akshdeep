@@ -5,6 +5,8 @@ import { motion, useReducedMotion } from "framer-motion";
 import type { Testimonial } from "@/data/testimonials";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { GoldDivider } from "@/components/ui/GoldDivider";
+import { Reveal, RevealItem } from "@/components/ui/Reveal";
+import { RevealHeading } from "@/components/ui/RevealHeading";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -40,20 +42,24 @@ export function Testimonials({ items }: Props) {
       id="testimonials"
     >
       <div className="mx-auto w-full max-w-7xl px-6 md:px-12">
-        <header className="space-y-4">
-          <Eyebrow>06 — Testimonials</Eyebrow>
+        <Reveal stagger as="header" className="space-y-4">
+          <RevealItem>
+            <Eyebrow>06 — Testimonials</Eyebrow>
+          </RevealItem>
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <h2
+              <RevealHeading
+                as="h2"
                 className="font-serif text-[clamp(2rem,4vw,3.55rem)] leading-tight"
                 id="testimonials-heading"
-              >
-                Real words from families who chose us.
-              </h2>
-              <GoldDivider className="mt-6" />
+                text="Real words from families who chose us."
+              />
+              <RevealItem>
+                <GoldDivider className="mt-6" />
+              </RevealItem>
             </div>
           </div>
-        </header>
+        </Reveal>
       </div>
 
       <div className="relative mt-12 overflow-hidden">

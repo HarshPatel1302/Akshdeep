@@ -162,7 +162,7 @@ export function Hero() {
               <span aria-hidden className="pointer-events-none absolute right-2.5 top-2.5 z-10 h-5 w-5 border-r border-t border-accent-gold/70" />
 
               <div className="relative overflow-hidden">
-                <ImagePlaceholder aspectRatio="3/4" />
+                <ImagePlaceholder aspectRatio="3/4" reveal />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
               </div>
 

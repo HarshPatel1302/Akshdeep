@@ -14,6 +14,8 @@ import {
 import { motion, useReducedMotion } from "framer-motion";
 
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Reveal, RevealItem } from "@/components/ui/Reveal";
+import { RevealHeading } from "@/components/ui/RevealHeading";
 import { cn } from "@/lib/utils";
 
 const ICONS: Record<Feature["icon"], LucideIcon> = {
@@ -35,15 +37,22 @@ export function WhyChooseUs({ features }: Props) {
   return (
     <section aria-labelledby="why-heading" className="relative border-y border-border/35 bg-surface px-6 py-16 md:px-12 md:py-32" id="why-us">
       <div className="relative mx-auto w-full max-w-7xl space-y-14">
-        <header className="space-y-4">
-          <Eyebrow>{`03 — Why us`}</Eyebrow>
-          <h2 className="font-serif text-[clamp(2rem,4vw,3.4rem)] leading-tight" id="why-heading">
-            Why families choose Akshdeep.
-          </h2>
-          <p className="max-w-3xl text-muted">
-            Six simple reasons buyers — first-time and repeat — keep coming back to us.
-          </p>
-        </header>
+        <Reveal stagger as="header" className="space-y-4">
+          <RevealItem>
+            <Eyebrow>{`03 — Why us`}</Eyebrow>
+          </RevealItem>
+          <RevealHeading
+            as="h2"
+            className="font-serif text-[clamp(2rem,4vw,3.4rem)] leading-tight"
+            id="why-heading"
+            text="Why families choose Akshdeep."
+          />
+          <RevealItem>
+            <p className="max-w-3xl text-muted">
+              Six simple reasons buyers — first-time and repeat — keep coming back to us.
+            </p>
+          </RevealItem>
+        </Reveal>
 
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {features.map((feature, index) => {

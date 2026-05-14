@@ -210,6 +210,8 @@ export function Projects() {
                   <ImagePlaceholder
                     aspectRatio="16/11"
                     muted={project.comingSoon}
+                    reveal
+                    parallax={8}
                     className="rounded-t-3xl border-b border-accent-gold/15"
                   />
 

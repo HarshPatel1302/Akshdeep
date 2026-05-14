@@ -7,6 +7,8 @@ import { motion, useReducedMotion } from "framer-motion";
 
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { GoldDivider } from "@/components/ui/GoldDivider";
+import { Reveal, RevealItem } from "@/components/ui/Reveal";
+import { RevealHeading } from "@/components/ui/RevealHeading";
 import { cn } from "@/lib/utils";
 
 const STEPS: Array<{
@@ -56,19 +58,25 @@ export function Process() {
       id="process"
     >
       <div className="mx-auto w-full max-w-7xl space-y-14">
-        <header className="space-y-5">
-          <Eyebrow>05 — How we build</Eyebrow>
-          <h2
+        <Reveal stagger as="header" className="space-y-5">
+          <RevealItem>
+            <Eyebrow>05 — How we build</Eyebrow>
+          </RevealItem>
+          <RevealHeading
+            as="h2"
             className="font-serif text-[clamp(2rem,4vw,3.6rem)] leading-tight"
             id="process-heading"
-          >
-            Four steps — from idea to keys.
-          </h2>
-          <GoldDivider />
-          <p className="max-w-3xl text-muted">
-            The same way of working on every project — clear, careful, and on time.
-          </p>
-        </header>
+            text="Four steps — from idea to keys."
+          />
+          <RevealItem>
+            <GoldDivider />
+          </RevealItem>
+          <RevealItem>
+            <p className="max-w-3xl text-muted">
+              The same way of working on every project — clear, careful, and on time.
+            </p>
+          </RevealItem>
+        </Reveal>
 
         {/* ── Mobile accordion ── */}
         <div className="space-y-3 md:hidden">

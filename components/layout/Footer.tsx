@@ -61,13 +61,13 @@ export function Footer() {
             <Link className="hover:text-foreground" href="/">
               Home
             </Link>
-            <Link className="hover:text-foreground" href="/about">
+            <Link className="hover:text-foreground" href="/#about">
               About
             </Link>
-            <Link className="hover:text-foreground" href="/projects">
+            <Link className="hover:text-foreground" href="/#projects">
               Projects
             </Link>
-            <Link className="hover:text-foreground" href="/contact">
+            <Link className="hover:text-foreground" href="/#contact">
               Contact
             </Link>
             <Link className="hover:text-foreground" href="/privacy">

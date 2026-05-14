@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { GoldDivider } from "@/components/ui/GoldDivider";
+import { Reveal, RevealItem } from "@/components/ui/Reveal";
 import { company } from "@/data/company";
 
 const HEADLINE = "A Legacy of Trust in Navi Mumbai Real Estate.";
@@ -36,9 +37,13 @@ export function About() {
       <div className="mx-auto w-full max-w-7xl px-6 md:px-12">
         <div className="grid gap-14 md:grid-cols-2 md:items-start md:gap-20">
           {/* ── Left: headline + milestone timeline ── */}
-          <div className="space-y-10">
-            <Eyebrow>01 — About</Eyebrow>
-            <GoldDivider />
+          <Reveal stagger className="space-y-10">
+            <RevealItem>
+              <Eyebrow>01 — About</Eyebrow>
+            </RevealItem>
+            <RevealItem>
+              <GoldDivider />
+            </RevealItem>
             <h2
               className="font-serif text-[clamp(2.4rem,4vw,4.2rem)] leading-[1] tracking-tight"
               id="about-heading"
@@ -111,25 +116,27 @@ export function About() {
                 ))}
               </ol>
             </div>
-          </div>
+          </Reveal>
 
           {/* ── Right: narrative + founder card + values ── */}
-          <div className="space-y-10">
-            <div className="space-y-5 text-muted">
-              <p>
-                {company.director} founded {company.name} in 2003. From our head office in Sector 7,
-                Kharghar, we plan, design, and build homes across Navi Mumbai. Our work focuses on
-                Panvel, Roadpali, Kalamboli, Vichimbe and Adhai Panvel.
-              </p>
-              <p>
-                We have delivered 10 residential projects. Three new redevelopment projects are
-                underway. We keep the same approach on every site — clear timelines, weekly
-                reviews, and honest paperwork at every step.
-              </p>
-            </div>
+          <Reveal stagger className="space-y-10">
+            <RevealItem>
+              <div className="space-y-5 text-muted">
+                <p>
+                  {company.director} founded {company.name} in 2003. From our head office in
+                  Sector 7, Kharghar, we plan, design, and build homes across Navi Mumbai. Our work
+                  focuses on Panvel, Roadpali, Kalamboli, Vichimbe and Adhai Panvel.
+                </p>
+                <p>
+                  We have delivered 10 residential projects. Three new redevelopment projects are
+                  underway. We keep the same approach on every site — clear timelines, weekly
+                  reviews, and honest paperwork at every step.
+                </p>
+              </div>
+            </RevealItem>
 
             {/* ── Founder card ── */}
-            <div className="grid gap-6 md:grid-cols-[auto_1fr] md:items-center">
+            <RevealItem className="grid gap-6 md:grid-cols-[auto_1fr] md:items-center">
               <div className="relative w-fit">
                 <span
                   aria-hidden
@@ -166,10 +173,10 @@ export function About() {
                   {company.director} &mdash; {company.directorRole}
                 </p>
               </div>
-            </div>
+            </RevealItem>
 
             {/* ── Values list ── */}
-            <div>
+            <RevealItem>
               <h3 className="text-[11px] font-semibold uppercase tracking-[0.32em] text-accent-gold">
                 How we work
               </h3>
@@ -184,8 +191,8 @@ export function About() {
                   </li>
                 ))}
               </ul>
-            </div>
-          </div>
+            </RevealItem>
+          </Reveal>
         </div>
       </div>
     </section>

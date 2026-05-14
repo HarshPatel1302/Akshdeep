@@ -3,6 +3,8 @@
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { GoldDivider } from "@/components/ui/GoldDivider";
+import { Reveal, RevealItem } from "@/components/ui/Reveal";
+import { RevealHeading } from "@/components/ui/RevealHeading";
 
 type MetricRow = {
   caption: string;
@@ -27,13 +29,20 @@ export function Stats() {
       id="stats"
     >
       <div className="mx-auto w-full max-w-7xl space-y-14">
-        <header className="space-y-4">
-          <Eyebrow>04 — By the numbers</Eyebrow>
-          <h2 className="font-serif text-[clamp(2rem,4vw,3.65rem)]" id="stats-heading">
-            Numbers that speak for us.
-          </h2>
-          <GoldDivider />
-        </header>
+        <Reveal stagger as="header" className="space-y-4">
+          <RevealItem>
+            <Eyebrow>04 — By the numbers</Eyebrow>
+          </RevealItem>
+          <RevealHeading
+            as="h2"
+            className="font-serif text-[clamp(2rem,4vw,3.65rem)]"
+            id="stats-heading"
+            text="Numbers that speak for us."
+          />
+          <RevealItem>
+            <GoldDivider />
+          </RevealItem>
+        </Reveal>
 
         {/* Grid with vertical gold dividers between columns */}
         <div className="grid divide-y divide-border/40 md:divide-x md:divide-y-0 md:grid-cols-4">

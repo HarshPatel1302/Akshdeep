@@ -22,7 +22,7 @@ export default function NotFound() {
 
         <Link
           className="inline-flex items-center justify-center rounded-full border border-accent-gold/40 px-8 py-3 text-[12px] font-semibold uppercase tracking-[0.24em] text-foreground transition hover:-translate-y-0.5 hover:shadow-gold-glow"
-          href="/contact"
+          href="/#contact"
           data-cursor="grow"
         >
           Talk to us
