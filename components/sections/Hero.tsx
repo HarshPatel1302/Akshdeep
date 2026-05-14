@@ -6,6 +6,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 
 import { Button } from "@/components/ui/Button";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
+import { MagneticButton } from "@/components/ui/MagneticButton";
 
 const HEADLINE_LINES = ["Crafting Homes.", "Building Legacies."];
 
@@ -24,6 +25,8 @@ export function Hero() {
     offset: ["start start", "end start"],
   });
   const cardY = useTransform(scrollYProgress, [0, 1], [0, -50]);
+  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 1.03]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.6]);
 
   return (
     <section
@@ -72,7 +75,10 @@ export function Hero() {
       </div>
 
       {/* ── Main content ── */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 pb-0 pt-36 md:px-12">
+      <motion.div
+        className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 pb-0 pt-36 md:px-12"
+        style={reduce ? undefined : { scale: heroScale, opacity: heroOpacity }}
+      >
         <div className="grid flex-1 content-center gap-10 py-8 md:py-10 lg:grid-cols-[1fr_280px] lg:items-center lg:gap-16 xl:grid-cols-[1fr_290px]">
 
           {/* ── LEFT: Headline + CTA ── */}
@@ -124,12 +130,16 @@ export function Hero() {
               initial={{ opacity: 0, y: 14 }}
               transition={{ duration: 0.7, delay: 0.68, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Button data-cursor="grow" href="#projects" variant="primary">
-                Explore Projects
-              </Button>
-              <Button data-cursor="grow" href="#contact" variant="ghost">
-                Talk to Us →
-              </Button>
+              <MagneticButton strength={6}>
+                <Button data-cursor="grow" href="#projects" variant="primary">
+                  Explore Projects
+                </Button>
+              </MagneticButton>
+              <MagneticButton strength={5}>
+                <Button data-cursor="grow" href="#contact" variant="ghost">
+                  Talk to Us →
+                </Button>
+              </MagneticButton>
             </motion.div>
           </div>
 
@@ -190,7 +200,7 @@ export function Hero() {
             <span className="text-[9px] font-semibold tracking-[0.38em] text-muted">SCROLL</span>
           )}
         </div>
-      </div>
+      </motion.div>
 
       {/* ── Stats strip ── */}
       <div className="relative z-10 border-t border-accent-gold/28 bg-background/78 backdrop-blur-xl">

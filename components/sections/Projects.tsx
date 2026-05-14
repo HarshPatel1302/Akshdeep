@@ -10,6 +10,9 @@ import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { GoldDivider } from "@/components/ui/GoldDivider";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
+import { MagneticButton } from "@/components/ui/MagneticButton";
+import { Reveal, RevealItem } from "@/components/ui/Reveal";
+import { RevealHeading } from "@/components/ui/RevealHeading";
 import { company } from "@/data/company";
 import { contactProjectSlugs } from "@/lib/contact-schema";
 import { projects, type Project, type ProjectStatus } from "@/data/projects";
@@ -122,20 +125,26 @@ export function Projects() {
       />
 
       <div className="mx-auto w-full max-w-7xl px-6 md:px-12">
-        <header className="space-y-5">
-          <Eyebrow>02 — Our Projects</Eyebrow>
-          <h2
+        <Reveal stagger as="header" className="space-y-5">
+          <RevealItem>
+            <Eyebrow>02 — Our Projects</Eyebrow>
+          </RevealItem>
+          <RevealHeading
+            as="h2"
             className="font-serif text-[clamp(2.4rem,4.5vw,3.8rem)] leading-tight tracking-tight"
             id="projects-heading"
-          >
-            Homes we have built. Homes we are building.
-          </h2>
-          <GoldDivider />
-          <p className="max-w-3xl text-muted">
-            We have delivered 10 residential projects across Panvel, Roadpali, Kalamboli, Vichimbe
-            and Adhai Panvel. Three new redevelopment projects are now underway.
-          </p>
-        </header>
+            text={"Homes we have built.\nHomes we are building."}
+          />
+          <RevealItem>
+            <GoldDivider />
+          </RevealItem>
+          <RevealItem>
+            <p className="max-w-3xl text-muted">
+              We have delivered 10 residential projects across Panvel, Roadpali, Kalamboli,
+              Vichimbe and Adhai Panvel. Three new redevelopment projects are now underway.
+            </p>
+          </RevealItem>
+        </Reveal>
 
         {/* ── Filter tabs ── */}
         <div
@@ -322,14 +331,16 @@ export function Projects() {
                             ) : null}
 
                             <div className="pt-2">
-                              <Button
-                                variant="primary"
-                                size="sm"
-                                data-cursor="grow"
-                                onClick={() => enquireAbout(project.slug)}
-                              >
-                                Enquire about this project
-                              </Button>
+                              <MagneticButton strength={5}>
+                                <Button
+                                  variant="primary"
+                                  size="sm"
+                                  data-cursor="grow"
+                                  onClick={() => enquireAbout(project.slug)}
+                                >
+                                  Enquire about this project
+                                </Button>
+                              </MagneticButton>
                             </div>
                           </div>
                         </motion.div>

@@ -13,6 +13,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Loader } from "@/components/layout/Loader";
 import { Navbar } from "@/components/layout/Navbar";
 import { PageTransition } from "@/components/layout/PageTransition";
+import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 
@@ -156,6 +157,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <SmoothScrollProvider>
             <PageTransition>
               <Loader />
+              <ScrollProgress />
               <Navbar />
               <main className="min-h-[62vh] overflow-x-hidden" id="content">
                 {children}

@@ -1,6 +1,8 @@
 import { ContactLeadForm } from "@/components/contact/ContactLeadForm";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { GoldDivider } from "@/components/ui/GoldDivider";
+import { Reveal, RevealItem } from "@/components/ui/Reveal";
+import { RevealHeading } from "@/components/ui/RevealHeading";
 import { company } from "@/data/company";
 
 const MAP_EMBED_QUERY = encodeURIComponent(
@@ -15,20 +17,26 @@ export function Contact() {
       id="contact"
     >
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-14 px-6 md:gap-20 md:px-12">
-        <header className="max-w-3xl space-y-5">
-          <Eyebrow>10 — Contact</Eyebrow>
-          <h2
+        <Reveal stagger as="header" className="max-w-3xl space-y-5">
+          <RevealItem>
+            <Eyebrow>10 — Contact</Eyebrow>
+          </RevealItem>
+          <RevealHeading
+            as="h2"
             className="font-serif text-[clamp(2.4rem,4.5vw,3.8rem)] leading-tight tracking-tight"
             id="contact-heading"
-          >
-            Tell us what you are looking for.
-          </h2>
-          <GoldDivider />
-          <p className="text-lg text-muted lg:text-xl">
-            We will get back to you the same day. Share a preferred home size, budget, or visit time
-            and we will reply with the next steps.
-          </p>
-        </header>
+            text="Tell us what you are looking for."
+          />
+          <RevealItem>
+            <GoldDivider />
+          </RevealItem>
+          <RevealItem>
+            <p className="text-lg text-muted lg:text-xl">
+              We will get back to you the same day. Share a preferred home size, budget, or
+              visit time and we will reply with the next steps.
+            </p>
+          </RevealItem>
+        </Reveal>
 
         <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:gap-20">
           <div aria-labelledby="contact-form-heading">
