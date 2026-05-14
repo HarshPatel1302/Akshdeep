@@ -9,6 +9,7 @@ import { useEnquiry } from "@/components/contact/EnquiryContext";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { GoldDivider } from "@/components/ui/GoldDivider";
+import { ComingSoonVisual } from "@/components/ui/ComingSoonVisual";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { ProjectImage } from "@/components/ui/ProjectImage";
@@ -183,10 +184,7 @@ export function Projects() {
         )}
 
         {/* ── Grid ── */}
-        <motion.ul
-          layout
-          className="mt-10 grid gap-8 md:mt-12 md:grid-cols-2 xl:grid-cols-3"
-        >
+        <motion.ul className="mt-10 grid content-start items-start gap-8 md:mt-12 md:grid-cols-2 xl:grid-cols-3">
           <AnimatePresence initial={false} mode="popLayout">
             {visible.map((project) => {
               const isNamed = NAMED_SLUG_SET.has(project.slug);
@@ -197,18 +195,24 @@ export function Projects() {
               return (
                 <motion.li
                   key={project.slug}
-                  layout
                   initial={{ opacity: 0, y: reduce ? 0 : 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: reduce ? 0 : -8 }}
                   transition={{ duration: reduce ? 0 : 0.4, ease: [0.22, 1, 0.36, 1] }}
                   className={cn(
-                    "group flex flex-col overflow-hidden rounded-3xl border border-border/55 bg-surface shadow-[inset_0_0_60px_rgba(0,0,0,0.35)] transition-colors",
+                    "group flex min-h-0 flex-col self-start overflow-hidden rounded-3xl border border-border/55 bg-surface shadow-[inset_0_0_60px_rgba(0,0,0,0.35)] transition-colors",
                     isOpen ? "border-accent-gold/55" : "hover:border-accent-gold/35",
                     project.comingSoon ? "opacity-95" : "",
                   )}
                 >
-                  {project.hasPhoto && !project.comingSoon ? (
+                  {project.comingSoon ? (
+                    <ComingSoonVisual
+                      aspectRatio="16/11"
+                      reveal
+                      parallax={8}
+                      className="rounded-t-3xl border-b border-accent-gold/15"
+                    />
+                  ) : project.hasPhoto ? (
                     <ProjectImage
                       src={project.image}
                       alt={`${project.name}, ${project.location}`}
@@ -220,14 +224,13 @@ export function Projects() {
                   ) : (
                     <ImagePlaceholder
                       aspectRatio="16/11"
-                      muted={project.comingSoon}
                       reveal
                       parallax={8}
                       className="rounded-t-3xl border-b border-accent-gold/15"
                     />
                   )}
 
-                  <div className="flex flex-1 flex-col gap-4 px-6 py-6">
+                  <div className="flex min-h-0 flex-1 flex-col gap-4 px-6 py-6">
                     <span
                       className={cn(
                         "inline-flex w-fit rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.28em]",
@@ -296,20 +299,6 @@ export function Projects() {
                           className="overflow-hidden border-t border-accent-gold/25 bg-background/60"
                         >
                           <div className="space-y-5 px-6 py-7 text-sm leading-relaxed text-muted">
-                            {project.hasPhoto ? (
-                              <ProjectImage
-                                src={project.image}
-                                alt={`${project.name}, ${project.location}`}
-                                aspectRatio="16/9"
-                                className="rounded-2xl"
-                              />
-                            ) : (
-                              <ImagePlaceholder
-                                aspectRatio="16/9"
-                                className="rounded-2xl"
-                              />
-                            )}
-
                             <dl className="grid gap-3 sm:grid-cols-2">
                               <div className="space-y-1">
                                 <dt className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent-gold">

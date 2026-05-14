@@ -37,6 +37,12 @@ export type ProjectImageProps = {
    * column grid used by the Projects section.
    */
   sizes?: string;
+  /** Passed to the underlying `img` as CSS `object-position` (e.g. hero focal bias). */
+  objectPosition?: string;
+  /** Extra classes on the `next/image` element (e.g. subtle scale). */
+  imageClassName?: string;
+  /** When true, image loads with higher priority (e.g. hero mobile thumbnail). */
+  priority?: boolean;
   className?: string;
 };
 
@@ -51,7 +57,7 @@ const revealVariants: Variants = {
 };
 
 const DEFAULT_SIZES =
-  "(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw";
+  "(min-width: 1280px) 33vw, (min-width: 768px) 50vw, min(100vw, 480px)";
 
 export function ProjectImage({
   src,
@@ -60,6 +66,9 @@ export function ProjectImage({
   parallax = 0,
   reveal = false,
   sizes = DEFAULT_SIZES,
+  objectPosition,
+  imageClassName,
+  priority = false,
   className,
 }: ProjectImageProps) {
   const reduce = useReducedMotion();
@@ -95,12 +104,34 @@ export function ProjectImage({
   const sizeStyle = aspectRatio === "auto" ? undefined : { aspectRatio };
   const motionStyle = parallaxRange > 0 ? { y } : undefined;
 
+  const imgStyle = objectPosition ? { objectPosition } : undefined;
+
   const inner = (
     <>
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes={sizes}
+        loading={priority ? "eager" : "lazy"}
+        priority={priority}
+        decoding="async"
+        {...(priority ? { fetchPriority: "high" as const } : {})}
+        onLoadingComplete={() => setLoaded(true)}
+        onError={() => setFailed(true)}
+        className={cn(
+          "relative z-0 object-cover transition-opacity duration-700 ease-out",
+          "[filter:contrast(1.06)_saturate(1.08)]",
+          loaded ? "opacity-100" : "opacity-0",
+          imageClassName,
+        )}
+        style={imgStyle}
+      />
+
       <span
         aria-hidden
         className={cn(
-          "pointer-events-none absolute inset-0 bg-surface-2 transition-opacity duration-500",
+          "pointer-events-none absolute inset-0 z-[1] bg-surface-2 transition-opacity duration-500",
           loaded ? "opacity-0" : "opacity-100",
         )}
       >
@@ -110,29 +141,14 @@ export function ProjectImage({
         />
       </span>
 
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        sizes={sizes}
-        loading="lazy"
-        onLoadingComplete={() => setLoaded(true)}
-        onError={() => setFailed(true)}
-        className={cn(
-          "object-cover transition-opacity duration-700 ease-out",
-          "[filter:contrast(1.06)_saturate(1.08)]",
-          loaded ? "opacity-100" : "opacity-0",
-        )}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-1/2 bg-gradient-to-t from-background/55 via-background/15 to-transparent"
       />
 
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-background/55 via-background/15 to-transparent"
-      />
-
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-accent-gold/15"
+        className="pointer-events-none absolute inset-0 z-[2] ring-1 ring-inset ring-accent-gold/15"
       />
     </>
   );

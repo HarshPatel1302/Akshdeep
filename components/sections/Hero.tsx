@@ -2,17 +2,22 @@
 
 import Link from "next/link";
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 
 import { Button } from "@/components/ui/Button";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { ProjectImage } from "@/components/ui/ProjectImage";
-import { projects } from "@/data/projects";
+import { projects, type Project } from "@/data/projects";
+import { cn } from "@/lib/utils";
 
 const HEADLINE_LINES = ["Crafting Homes.", "Building Legacies."];
 
 const FEATURED_SLUG = "prayag-galaxy";
+
+/** Focal bias so on-photo signage stays clear of the bottom text overlay (object-cover 3/4 crop). */
+const FEATURED_IMAGE_OBJECT_POSITION = "70% 34%";
+const FEATURED_IMAGE_CLASS = "scale-[1.08]";
 
 const STATS = [
   { value: "20+", label: "YEARS" },
@@ -20,6 +25,121 @@ const STATS = [
   { value: "1100+", label: "HAPPY FAMILIES" },
   { value: "1M+", label: "SQ.FT." },
 ];
+
+function FeaturedProjectCardDesktop({
+  featured,
+  featuredMeta,
+  reduce,
+  cardY,
+}: {
+  featured: Project;
+  featuredMeta: string;
+  reduce: boolean;
+  cardY: MotionValue<number>;
+}) {
+  return (
+    <motion.div
+      animate={reduce ? {} : { opacity: 1, y: 0 }}
+      className="hidden min-h-0 lg:block"
+      initial={reduce ? {} : { opacity: 0, y: 28 }}
+      style={reduce ? {} : { y: cardY }}
+      transition={{ duration: 0.95, delay: 0.75, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <Link
+        aria-label={`Featured project: ${featured.name} — View details`}
+        className="group relative block max-w-[290px] overflow-hidden rounded-2xl border border-accent-gold/35 bg-background/60 shadow-[0_32px_80px_rgba(0,0,0,0.6)] backdrop-blur-md"
+        data-cursor="grow"
+        href="#projects"
+      >
+        <span aria-hidden className="pointer-events-none absolute left-2.5 top-2.5 z-10 h-5 w-5 border-l border-t border-accent-gold/70" />
+        <span aria-hidden className="pointer-events-none absolute right-2.5 top-2.5 z-10 h-5 w-5 border-r border-t border-accent-gold/70" />
+
+        <div className="relative overflow-hidden">
+          {featured.hasPhoto ? (
+            <ProjectImage
+              src={featured.image}
+              alt={`${featured.name}, ${featured.location}`}
+              aspectRatio="3/4"
+              imageClassName={FEATURED_IMAGE_CLASS}
+              objectPosition={FEATURED_IMAGE_OBJECT_POSITION}
+              priority={false}
+              reveal
+              sizes="(min-width: 1280px) 290px, 280px"
+            />
+          ) : (
+            <ImagePlaceholder aspectRatio="3/4" reveal />
+          )}
+          <div className="pointer-events-none absolute inset-0 z-[3] bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+        </div>
+
+        <div className="p-5">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.38em] text-accent-gold">Featured</p>
+          <p className="mt-2 font-serif text-xl leading-tight">{featured.name}</p>
+          <p className="mt-1 text-[12px] text-muted">{featuredMeta}</p>
+          <span className="mt-4 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-accent-gold">
+            View <span aria-hidden>→</span>
+          </span>
+        </div>
+      </Link>
+    </motion.div>
+  );
+}
+
+function FeaturedProjectCardMobile({
+  featured,
+  featuredMeta,
+  reduce,
+}: {
+  featured: Project;
+  featuredMeta: string;
+  reduce: boolean;
+}) {
+  return (
+    <motion.div
+      animate={reduce ? {} : { opacity: 1, y: 0 }}
+      className="mt-10 w-full min-w-0 max-w-full lg:hidden"
+      initial={reduce ? {} : { opacity: 0, y: 16 }}
+      transition={{ duration: 0.75, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <Link
+        aria-label={`Featured project: ${featured.name} — View details`}
+        className={cn(
+          "flex max-w-full min-w-0 gap-4 overflow-hidden rounded-2xl border border-accent-gold/35 bg-background/70 p-4 shadow-[0_20px_56px_rgba(0,0,0,0.45)] backdrop-blur-md",
+          "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-gold",
+        )}
+        data-cursor="grow"
+        href="#projects"
+      >
+        <div className="relative w-[118px] shrink-0 overflow-hidden rounded-xl border border-accent-gold/20">
+          {featured.hasPhoto ? (
+            <ProjectImage
+              src={featured.image}
+              alt={`${featured.name}, ${featured.location}`}
+              aspectRatio="3/4"
+              className="rounded-xl ring-0"
+              imageClassName={FEATURED_IMAGE_CLASS}
+              objectPosition={FEATURED_IMAGE_OBJECT_POSITION}
+              priority
+              sizes="128px"
+            />
+          ) : (
+            <ImagePlaceholder aspectRatio="3/4" className="rounded-xl ring-0" />
+          )}
+          <div className="pointer-events-none absolute inset-0 z-[3] bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+        </div>
+
+        <div className="flex min-w-0 flex-1 flex-col justify-center gap-1 py-0.5 pr-1">
+          <p className="text-[9px] font-semibold uppercase tracking-[0.34em] text-accent-gold">Featured</p>
+          <p className="font-serif text-lg leading-snug text-foreground">{featured.name}</p>
+          <p className="text-[12px] leading-snug text-muted">{featuredMeta}</p>
+          <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-accent-gold">
+            View <span aria-hidden>→</span>
+          </span>
+        </div>
+      </Link>
+    </motion.div>
+  );
+}
 
 export function Hero() {
   const reduce = useReducedMotion();
@@ -39,7 +159,7 @@ export function Hero() {
     <section
       ref={heroRef}
       aria-labelledby="hero-heading"
-      className="relative isolate flex min-h-svh flex-col overflow-hidden"
+      className="relative isolate flex min-h-svh flex-col overflow-x-hidden"
       id="hero"
     >
       {/* ── Background placeholder (final hero image is dropped here later) ── */}
@@ -83,13 +203,12 @@ export function Hero() {
 
       {/* ── Main content ── */}
       <motion.div
-        className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 pb-0 pt-36 md:px-12"
+        className="relative z-10 mx-auto flex w-full min-w-0 max-w-7xl flex-1 flex-col px-6 pb-0 pt-36 md:px-12"
         style={reduce ? undefined : { scale: heroScale, opacity: heroOpacity }}
       >
-        <div className="grid flex-1 content-center gap-10 py-8 md:py-10 lg:grid-cols-[1fr_280px] lg:items-center lg:gap-16 xl:grid-cols-[1fr_290px]">
-
+        <div className="grid min-w-0 flex-1 content-center gap-10 py-8 md:py-10 lg:grid-cols-[minmax(0,1fr)_290px] lg:items-start lg:gap-16 xl:grid-cols-[minmax(0,1fr)_290px]">
           {/* ── LEFT: Headline + CTA ── */}
-          <div className="space-y-8">
+          <div className="min-w-0 space-y-8">
             <motion.p
               animate={{ opacity: 1, y: 0 }}
               className="text-[11px] font-semibold uppercase tracking-[0.38em] text-accent-gold"
@@ -150,52 +269,19 @@ export function Hero() {
             </motion.div>
           </div>
 
-          {/* ── RIGHT: Floating project card – desktop only ── */}
-          <motion.div
-            animate={reduce ? {} : { opacity: 1, y: 0 }}
-            className="hidden lg:block"
-            initial={reduce ? {} : { opacity: 0, y: 28 }}
-            style={reduce ? {} : { y: cardY }}
-            transition={{ duration: 0.95, delay: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <Link
-              aria-label={`Featured project: ${featured.name} — View details`}
-              className="group relative block overflow-hidden rounded-2xl border border-accent-gold/35 bg-background/60 shadow-[0_32px_80px_rgba(0,0,0,0.6)] backdrop-blur-md"
-              data-cursor="grow"
-              href="#projects"
-            >
-              {/* Corner brackets */}
-              <span aria-hidden className="pointer-events-none absolute left-2.5 top-2.5 z-10 h-5 w-5 border-l border-t border-accent-gold/70" />
-              <span aria-hidden className="pointer-events-none absolute right-2.5 top-2.5 z-10 h-5 w-5 border-r border-t border-accent-gold/70" />
-
-              <div className="relative overflow-hidden">
-                {featured.hasPhoto ? (
-                  <ProjectImage
-                    src={featured.image}
-                    alt={`${featured.name}, ${featured.location}`}
-                    aspectRatio="3/4"
-                    reveal
-                    sizes="(min-width: 1280px) 290px, 280px"
-                  />
-                ) : (
-                  <ImagePlaceholder aspectRatio="3/4" reveal />
-                )}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
-              </div>
-
-              <div className="p-5">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.38em] text-accent-gold">
-                  Featured
-                </p>
-                <p className="mt-2 font-serif text-xl leading-tight">{featured.name}</p>
-                <p className="mt-1 text-[12px] text-muted">{featuredMeta}</p>
-                <span className="mt-4 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-accent-gold">
-                  View <span aria-hidden>→</span>
-                </span>
-              </div>
-            </Link>
-          </motion.div>
+          <FeaturedProjectCardDesktop
+            cardY={cardY}
+            featured={featured}
+            featuredMeta={featuredMeta}
+            reduce={!!reduce}
+          />
         </div>
+
+        <FeaturedProjectCardMobile
+          featured={featured}
+          featuredMeta={featuredMeta}
+          reduce={!!reduce}
+        />
 
         {/* ── Scroll indicator – bottom-center ── */}
         <div

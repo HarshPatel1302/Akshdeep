@@ -124,6 +124,56 @@ html[data-theme='light'] {
     }
   }
 
+  /* Coming soon teaser illustration — see components/ui/ComingSoonVisual.tsx */
+  .akb-coming-soon-visual .akb-cs-crane-jib {
+    transform-box: fill-box;
+    animation: akb-cs-crane-sweep 12s ease-in-out infinite alternate;
+  }
+
+  .akb-coming-soon-visual .akb-cs-hook {
+    animation: akb-cs-hook-bob 3.6s ease-in-out infinite;
+  }
+
+  .akb-coming-soon-visual .akb-cs-scaffold {
+    animation: akb-cs-scaffold 9s ease-in-out infinite alternate;
+  }
+
+  @keyframes akb-cs-crane-sweep {
+    from {
+      transform: rotate(-5.5deg);
+    }
+    to {
+      transform: rotate(4.5deg);
+    }
+  }
+
+  @keyframes akb-cs-hook-bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(2.5px);
+    }
+  }
+
+  @keyframes akb-cs-scaffold {
+    from {
+      opacity: 0.32;
+    }
+    to {
+      opacity: 0.62;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .akb-coming-soon-visual .akb-cs-crane-jib,
+    .akb-coming-soon-visual .akb-cs-hook,
+    .akb-coming-soon-visual .akb-cs-scaffold {
+      animation: none !important;
+    }
+  }
+
   .focus-ring-gold:focus-visible {
     @apply outline outline-2 outline-offset-4 outline-accent-gold;
   }
