@@ -48,13 +48,10 @@ export function Testimonials({ items }: Props) {
                 className="font-serif text-[clamp(2rem,4vw,3.55rem)] leading-tight"
                 id="testimonials-heading"
               >
-                Voices from our communities
+                Real words from families who chose us.
               </h2>
               <GoldDivider className="mt-6" />
             </div>
-            <p className="max-w-xl text-sm text-muted md:text-right">
-              Every story is verified on-site — drag or let it drift.
-            </p>
           </div>
         </header>
       </div>

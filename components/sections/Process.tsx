@@ -17,30 +17,30 @@ const STEPS: Array<{
 }> = [
   {
     title: "Vision",
-    subtitle: "Land stitched to aspiration",
+    subtitle: "We start with the land and the buyer.",
     detail:
-      "Entitlements, market velocity, capex choreography — the narrative before hoardings bloom.",
+      "We study the location, the neighbourhood, and what families actually need before we draw a single line.",
     icon: Lightbulb,
   },
   {
     title: "Design",
-    subtitle: "Human rhythms first",
+    subtitle: "Plans built around real homes.",
     detail:
-      "Plan workshops, façade mock-ups, acoustics — all stress-tested digitally with families in the conversation.",
+      "Layouts are tested for light, ventilation, and Vastu. Materials and finishes are chosen for daily use, not the brochure.",
     icon: PenTool,
   },
   {
     title: "Build",
-    subtitle: "Milestone discipline",
+    subtitle: "Weekly reviews, clean sites.",
     detail:
-      "Slabs audited weekly, allied scorecards, transparent variation handling, and obsessive snagging rehearsals.",
+      "Every slab is checked, every contractor is reviewed, and every change is recorded — so timelines stay honest.",
     icon: ClipboardCheck,
   },
   {
     title: "Handover",
-    subtitle: "Ceremonial closings",
+    subtitle: "Keys, papers, and peace of mind.",
     detail:
-      "Documentation readiness, AMC introductions, snag closures, festive registry days — everything choreographed calmly.",
+      "We close every snag and hand over the home with clean documentation, AMC details, and a clear next step.",
     icon: KeyRound,
   },
 ];
@@ -57,17 +57,16 @@ export function Process() {
     >
       <div className="mx-auto w-full max-w-7xl space-y-14">
         <header className="space-y-5">
-          <Eyebrow>05 — Approach</Eyebrow>
+          <Eyebrow>05 — How we build</Eyebrow>
           <h2
             className="font-serif text-[clamp(2rem,4vw,3.6rem)] leading-tight"
             id="process-heading"
           >
-            Structured yet soulful deliveries
+            Four steps — from idea to keys.
           </h2>
           <GoldDivider />
           <p className="max-w-3xl text-muted">
-            The playbook we repeat at every marquee — transparent, ceremonial, obsessive about
-            detail.
+            The same way of working on every project — clear, careful, and on time.
           </p>
         </header>
 

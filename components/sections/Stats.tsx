@@ -14,8 +14,8 @@ type MetricRow = {
 
 const METRICS: MetricRow[] = [
   { caption: "Years of Experience", to: 20, suffix: "+" },
-  { caption: "Completed Projects", to: 8, suffix: "+" },
-  { caption: "Happy Families", to: 500, suffix: "+" },
+  { caption: "Completed Projects", to: 10, suffix: "" },
+  { caption: "Happy Families", to: 1100, suffix: "+" },
   { caption: "Sq.Ft. Developed", to: 1, suffix: "M+", decimals: 0 },
 ];
 
@@ -28,9 +28,9 @@ export function Stats() {
     >
       <div className="mx-auto w-full max-w-7xl space-y-14">
         <header className="space-y-4">
-          <Eyebrow>04 — Pulse</Eyebrow>
+          <Eyebrow>04 — By the numbers</Eyebrow>
           <h2 className="font-serif text-[clamp(2rem,4vw,3.65rem)]" id="stats-heading">
-            Numbers that Speak
+            Numbers that speak for us.
           </h2>
           <GoldDivider />
         </header>

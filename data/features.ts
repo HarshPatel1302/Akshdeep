@@ -6,39 +6,33 @@ export type Feature = {
 
 export const features: Feature[] = [
   {
-    title: "On-Time Possession",
-    description:
-      "Milestone-linked construction reviews keep handovers disciplined and dependable.",
+    title: "On-time possession",
+    description: "We track every milestone weekly so we hand over your home on the promised date.",
     icon: "clock",
   },
   {
-    title: "MahaRERA Compliant",
-    description:
-      "Every launch is anchored in transparent timelines and escrow discipline.",
+    title: "MahaRERA registered",
+    description: "Every project is registered with MahaRERA, with clear timelines and escrow discipline.",
     icon: "shield",
   },
   {
-    title: "Premium Construction Quality",
-    description:
-      "Structural rigour, branded MEP fixtures, and third-party QA at every slab.",
+    title: "Built to last",
+    description: "Strong structures, branded fittings, and quality checks at every slab.",
     icon: "hammer",
   },
   {
-    title: "Vastu-Compliant Layouts",
-    description:
-      "Layouts shaped for natural light with guidance from trusted vastu advisors.",
+    title: "Vastu-friendly layouts",
+    description: "Floor plans are designed for good light, air, and Vastu balance.",
     icon: "compass",
   },
   {
-    title: "Prime Locations",
-    description:
-      "Pins across Kharghar, Panvel, and Navi Mumbai’s growth belts with commuter access.",
+    title: "Good locations",
+    description: "Our projects sit close to schools, markets, and easy daily commute routes.",
     icon: "mapPin",
   },
   {
-    title: "Transparent Pricing",
-    description:
-      "Clear cost sheets, allotment letters, and no surprise add-ons beyond agreed scope.",
+    title: "Clear pricing",
+    description: "Simple cost sheets and allotment letters. No hidden charges, no surprises later.",
     icon: "indianRupee",
   },
 ];

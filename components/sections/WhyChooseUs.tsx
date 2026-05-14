@@ -36,12 +36,12 @@ export function WhyChooseUs({ features }: Props) {
     <section aria-labelledby="why-heading" className="relative border-y border-border/35 bg-surface px-6 py-16 md:px-12 md:py-32" id="why-us">
       <div className="relative mx-auto w-full max-w-7xl space-y-14">
         <header className="space-y-4">
-          <Eyebrow>{`03 — Why Us`}</Eyebrow>
+          <Eyebrow>{`03 — Why us`}</Eyebrow>
           <h2 className="font-serif text-[clamp(2rem,4vw,3.4rem)] leading-tight" id="why-heading">
-            Why Choose Akshdeep
+            Why families choose Akshdeep.
           </h2>
           <p className="max-w-3xl text-muted">
-            Every signature we deliver reinforces the pillars that persuade first-time buyers through to seasoned portfolio investors alike.
+            Six simple reasons buyers — first-time and repeat — keep coming back to us.
           </p>
         </header>
 

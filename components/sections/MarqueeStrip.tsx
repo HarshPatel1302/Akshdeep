@@ -8,7 +8,7 @@ export function MarqueeStrip({ className }: { className?: string }) {
   const reduce = useReducedMotion();
 
   const text =
-    "◆ TRUSTED SINCE 2003 ◆ MAHARERA REGISTERED ◆ ON-TIME POSSESSION ◆ PREMIUM CRAFTSMANSHIP ◆";
+    "◆ TRUSTED SINCE 2003 ◆ MAHARERA REGISTERED ◆ ON-TIME POSSESSION ◆ BUILT TO LAST ◆";
 
   if (reduce) {
     return (

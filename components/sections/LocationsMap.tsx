@@ -6,46 +6,50 @@ import { motion } from "framer-motion";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { GoldDivider } from "@/components/ui/GoldDivider";
 
-const LOCATIONS = [
-  {
-    name: "Kharghar",
-    coords: [19.0473, 73.0686] as [number, number],
-    count: 3,
-    note: "Our HQ + flagship developments",
-  },
+type Location = {
+  name: string;
+  coords: [number, number];
+  count: number;
+  upcoming?: number;
+  note: string;
+};
+
+const LOCATIONS: Location[] = [
   {
     name: "Panvel",
-    coords: [18.9894, 73.1175] as [number, number],
-    count: 2,
-    note: "Connectivity to Mumbai–Pune Expressway",
+    coords: [18.9894, 73.1175],
+    count: 5,
+    upcoming: 2,
+    note: "Largest delivery footprint — 5 completed homes and 2 upcoming redevelopment projects.",
   },
   {
-    name: "Taloja",
-    coords: [19.0833, 73.0833] as [number, number],
-    count: 1,
-    note: "Emerging industrial-residential belt",
+    name: "Roadpali",
+    coords: [19.0094, 73.0989],
+    count: 3,
+    note: "Heritage Heights, Skyline One, The Springs Two.",
   },
   {
     name: "Kalamboli",
-    coords: [19.0333, 73.1] as [number, number],
+    coords: [19.0333, 73.1],
     count: 1,
-    note: "Logistics hub adjacency",
+    upcoming: 1,
+    note: "Evergreen Residency, plus Eternia (upcoming redevelopment).",
   },
   {
-    name: "Ulwe",
-    coords: [18.9833, 73.0167] as [number, number],
+    name: "Vichimbe",
+    coords: [19.022, 73.128],
     count: 1,
-    note: "Future airport-adjacent growth",
+    note: "Green Tower.",
   },
   {
-    name: "Kamothe",
-    coords: [19.0167, 73.0967] as [number, number],
-    count: 0,
-    note: "Upcoming acquisition",
+    name: "Adhai Panvel",
+    coords: [18.974, 73.095],
+    count: 1,
+    note: "Grand Township.",
   },
 ];
 
-const NAVI_MUMBAI_CENTER: [number, number] = [19.033, 73.03];
+const NAVI_MUMBAI_CENTER: [number, number] = [19.0, 73.08];
 
 export function LocationsMap() {
   const [mounted, setMounted] = useState(false);
@@ -107,9 +111,8 @@ export function LocationsMap() {
               <Tooltip direction="top" offset={[0, -8]} opacity={1}>
                 <strong>{loc.name}</strong>
                 <br />
-                {loc.count > 0
-                  ? `${loc.count} project${loc.count > 1 ? "s" : ""}`
-                  : "Coming soon"}
+                {loc.count} completed
+                {loc.upcoming ? ` · ${loc.upcoming} upcoming` : ""}
               </Tooltip>
               <Popup>
                 <div style={{ fontSize: 13 }}>
@@ -140,24 +143,23 @@ export function LocationsMap() {
           {/* ── Left: context copy + project list ── */}
           <div className="space-y-8">
             <div className="space-y-4">
-              <Eyebrow>09 — Where We Build</Eyebrow>
+              <Eyebrow>09 — Where we build</Eyebrow>
               <h2
                 className="font-serif text-[clamp(2rem,4vw,3.45rem)] leading-tight"
                 id="locations-heading"
               >
-                Rooted across Navi Mumbai&apos;s growth corridors.
+                Built across Navi Mumbai.
               </h2>
               <GoldDivider />
-              <p className="text-muted leading-relaxed">
-                From our Kharghar headquarters, our developments stretch across the
-                Panvel–Kalamboli–Taloja belt — the fastest-appreciating residential corridor
-                in MMR, anchored by the upcoming Navi Mumbai International Airport and the
-                Mumbai Trans-Harbour Link.
+              <p className="leading-relaxed text-muted">
+                From our head office in Kharghar, we have delivered homes across Panvel, Roadpali,
+                Kalamboli, Vichimbe and Adhai Panvel. Three more redevelopment projects are now
+                underway.
               </p>
             </div>
 
             <ul className="space-y-0">
-              {LOCATIONS.filter((l) => l.count > 0).map((l, i) => (
+              {LOCATIONS.map((l, i) => (
                 <li
                   className="flex items-baseline justify-between border-b border-border/50 py-3 last:border-transparent"
                   key={l.name}
@@ -169,7 +171,8 @@ export function LocationsMap() {
                     {l.name}
                   </span>
                   <span className="tabular-nums text-accent-gold">
-                    {l.count}&nbsp;{l.count === 1 ? "project" : "projects"}
+                    {l.count}&nbsp;completed
+                    {l.upcoming ? ` · ${l.upcoming} upcoming` : ""}
                   </span>
                 </li>
               ))}

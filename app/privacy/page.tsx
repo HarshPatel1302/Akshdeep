@@ -34,7 +34,7 @@ export default function PrivacyPage() {
             <h2 className="font-serif text-xl text-foreground">Information you provide</h2>
             <p>
               When you submit enquiries through our forms, we store the details you enter — such as name, email address,
-              phone number, selected project interest, and your message — so our sales concierge can respond. We do
+              phone number, selected project interest, and your message — so our sales team can respond. We do
               not sell this information to unrelated third parties.
             </p>
           </section>

@@ -11,8 +11,8 @@ const HEADLINE_LINES = ["Crafting Homes.", "Building Legacies."];
 
 const STATS = [
   { value: "20+", label: "YEARS" },
-  { value: "8", label: "PROJECTS" },
-  { value: "500+", label: "HAPPY FAMILIES" },
+  { value: "10", label: "COMPLETED" },
+  { value: "1100+", label: "HAPPY FAMILIES" },
   { value: "1M+", label: "SQ.FT." },
 ];
 
@@ -120,7 +120,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 14 }}
               transition={{ duration: 0.7, delay: 0.52, ease: [0.22, 1, 0.36, 1] }}
             >
-              Two decades of trusted real estate development across Navi Mumbai.
+              Since 2003 — building trusted homes across Navi Mumbai.
             </motion.p>
 
             <motion.div
