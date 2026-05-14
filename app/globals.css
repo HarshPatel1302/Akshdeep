@@ -51,6 +51,10 @@ html[data-theme='light'] {
     overflow-x: hidden;
   }
 
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
+
   ::selection {
     background-color: rgba(201, 169, 97, 0.35);
     color: var(--foreground);

@@ -147,7 +147,7 @@ export function Footer() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl border-t border-border/35 px-6 py-10 text-[11px] uppercase tracking-[0.18em] text-muted md:px-12">
-        © {new Date().getFullYear()} {company.name}. All rights reserved. ·{" "}
+        © 2025 {company.name}. All rights reserved. ·{" "}
         <span>MahaRERA Registered</span> · <span>Designed with care</span>
       </div>
 

@@ -1,48 +1,50 @@
-import type { Metadata } from "next";
-
 import { ContactLeadForm } from "@/components/contact/ContactLeadForm";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { GoldDivider } from "@/components/ui/GoldDivider";
 import { company } from "@/data/company";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: `Speak with ${company.name} — site visits in Navi Mumbai, project briefings, and MahaRERA guidance.`,
-};
-
 const MAP_EMBED_QUERY = encodeURIComponent(
   `${company.address.line1}, ${company.address.line3}, ${company.address.city} ${company.address.pincode}`,
 );
 
-export default function ContactPage() {
+export function Contact() {
   return (
-    <div className="bg-background pb-24 pt-[7.85rem] text-foreground md:pb-36">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-16 px-6 md:gap-24 md:px-12">
-        <header className="max-w-3xl space-y-6">
-          <Eyebrow>Concierge Desk</Eyebrow>
-          <h1 className="font-serif text-[clamp(2.6rem,5vw,4rem)] tracking-tight">Plan your visit.</h1>
+    <section
+      aria-labelledby="contact-heading"
+      className="scroll-mt-24 border-t border-border/35 bg-background py-16 text-foreground md:py-32"
+      id="contact"
+    >
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-14 px-6 md:gap-20 md:px-12">
+        <header className="max-w-3xl space-y-5">
+          <Eyebrow>10 — Contact</Eyebrow>
+          <h2
+            className="font-serif text-[clamp(2.4rem,4.5vw,3.8rem)] leading-tight tracking-tight"
+            id="contact-heading"
+          >
+            Tell us what you are looking for.
+          </h2>
+          <GoldDivider />
           <p className="text-lg text-muted lg:text-xl">
-            Share a timeline, preferred configuration, or financing milestones. We acknowledge every enquiry within two
-            working days.
+            We will get back to you the same day. Share a preferred home size, budget, or visit time
+            and we will reply with the next steps.
           </p>
         </header>
 
-        <div className="grid gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:gap-24">
-          <section aria-labelledby="contact-form-heading">
-            <h2 className="sr-only" id="contact-form-heading">
+        <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:gap-20">
+          <div aria-labelledby="contact-form-heading">
+            <h3 className="sr-only" id="contact-form-heading">
               Lead form
-            </h2>
-
+            </h3>
             <div className="max-w-xl">
               <ContactLeadForm />
             </div>
-          </section>
+          </div>
 
           <aside className="space-y-10">
             <div>
-              <h2 className="text-[11px] font-semibold uppercase tracking-[0.32em] text-accent-gold">
-                Visiting office
-              </h2>
+              <h3 className="text-[11px] font-semibold uppercase tracking-[0.32em] text-accent-gold">
+                Office
+              </h3>
               <GoldDivider className="my-6" />
               <address className="not-italic text-muted">
                 {[company.address.line1, company.address.line2, company.address.line3].join(", ")}
@@ -54,11 +56,16 @@ export default function ContactPage() {
             </div>
 
             <div>
-              <h3 className="text-[11px] font-semibold uppercase tracking-[0.32em] text-accent-gold">Phone</h3>
+              <h3 className="text-[11px] font-semibold uppercase tracking-[0.32em] text-accent-gold">
+                Phone
+              </h3>
               <ul className="mt-4 space-y-2">
                 {company.phones.map((phone) => (
                   <li key={phone}>
-                    <a className="text-lg text-foreground underline-offset-4 hover:underline" href={`tel:${phone.replace(/\s+/g, "")}`}>
+                    <a
+                      className="text-lg text-foreground underline-offset-4 hover:underline"
+                      href={`tel:${phone.replace(/\s+/g, "")}`}
+                    >
                       {phone}
                     </a>
                   </li>
@@ -67,14 +74,21 @@ export default function ContactPage() {
             </div>
 
             <div>
-              <h3 className="text-[11px] font-semibold uppercase tracking-[0.32em] text-accent-gold">Email</h3>
-              <a className="mt-4 inline-block text-lg text-foreground underline-offset-4 hover:underline" href={`mailto:${company.email}`}>
+              <h3 className="text-[11px] font-semibold uppercase tracking-[0.32em] text-accent-gold">
+                Email
+              </h3>
+              <a
+                className="mt-4 inline-block text-lg text-foreground underline-offset-4 hover:underline"
+                href={`mailto:${company.email}`}
+              >
                 {company.email}
               </a>
             </div>
 
             <div>
-              <h3 className="text-[11px] font-semibold uppercase tracking-[0.32em] text-accent-gold">Hours</h3>
+              <h3 className="text-[11px] font-semibold uppercase tracking-[0.32em] text-accent-gold">
+                Hours
+              </h3>
               <p className="mt-4 text-muted">{company.hours}</p>
             </div>
 
@@ -88,12 +102,12 @@ export default function ContactPage() {
                 title={`Map directions to ${company.shortName}`}
               />
               <div className="border-t border-border/40 px-6 py-4 text-[11px] text-muted">
-                Locate us in Sector 7, Kharghar — concierge will share parking notes before your arrival.
+                We are in Sector 7, Kharghar. We will share parking notes before your visit.
               </div>
             </div>
           </aside>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

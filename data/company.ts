@@ -7,7 +7,7 @@ export const company = {
   directorRole: "Founder & Managing Director",
   address: {
     line1: "Hiranandani Building",
-    line2: "Office No. 17, Plot No. 20/22",
+    line2: "Office No. 17, Plot No. 18/27",
     line3: "Sector 7, Kharghar",
     city: "Navi Mumbai",
     state: "Maharashtra",
@@ -15,7 +15,7 @@ export const company = {
     pincode: "410210",
   },
   phones: ["+91 98191 31072", "+91 93213 31072"],
-  email: "dineshkalavidi@gmail.com",
+  email: "harshakshdeepinfra@gmail.com",
   hours: "Mon – Sat · 10:00 AM – 7:00 PM",
   social: {
     facebook: "#",

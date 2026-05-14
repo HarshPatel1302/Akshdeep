@@ -129,10 +129,10 @@ export function Hero() {
               initial={{ opacity: 0, y: 14 }}
               transition={{ duration: 0.7, delay: 0.68, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Button data-cursor="grow" href="/projects" variant="primary">
+              <Button data-cursor="grow" href="#projects" variant="primary">
                 Explore Projects
               </Button>
-              <Button data-cursor="grow" href="/contact" variant="ghost">
+              <Button data-cursor="grow" href="#contact" variant="ghost">
                 Talk to Us →
               </Button>
             </motion.div>
@@ -150,7 +150,7 @@ export function Hero() {
               aria-label="Featured project: Prayag Galaxy — View details"
               className="group relative block overflow-hidden rounded-2xl border border-accent-gold/35 bg-background/60 shadow-[0_32px_80px_rgba(0,0,0,0.6)] backdrop-blur-md"
               data-cursor="grow"
-              href="/projects/prayag-galaxy"
+              href="#projects"
             >
               {/* Corner brackets */}
               <span aria-hidden className="pointer-events-none absolute left-2.5 top-2.5 z-10 h-5 w-5 border-l border-t border-accent-gold/70" />

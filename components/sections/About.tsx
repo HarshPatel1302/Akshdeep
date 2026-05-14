@@ -1,35 +1,40 @@
 "use client";
 
-import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 
-import { GoldDivider } from "@/components/ui/GoldDivider";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { GoldDivider } from "@/components/ui/GoldDivider";
 import { company } from "@/data/company";
 
-const LEFT_COPY = "A Legacy of Trust in Navi Mumbai Real Estate.";
+const HEADLINE = "A Legacy of Trust in Navi Mumbai Real Estate.";
 
 const MILESTONES = [
-  { year: "2003", text: "Founded in Kharghar — first land acquisition" },
-  { year: "2008", text: "Delivered 100th family home; zero delay record" },
-  { year: "2015", text: "Expanded to Panvel & Taloja corridors" },
-  { year: "2020", text: "Launched co-working + mixed-use typologies" },
-  { year: "2026", text: "Active on 3 concurrent MahaRERA projects" },
+  { year: "2003", text: `${company.shortName} is founded. Plotted land work begins in Kharghar.` },
+  { year: "2008", text: "First mid-rise apartment delivery completed and handed over." },
+  { year: "2015", text: "Deliveries widen beyond Kharghar into Panvel and nearby suburbs." },
+  { year: "2020", text: "MahaRERA compliance hardens timelines, escrow, and buyer documentation." },
+  { year: "2026", text: "Three redevelopment projects underway in Navi Mumbai." },
+];
+
+const VALUES = [
+  "We listen to the community before we draw the plan.",
+  "Our contractors are reviewed weekly and snag walks include the buyer.",
+  "We use native plants, rainwater harvesting, and commuter-first parking.",
+  "Every allotment letter says exactly what we promised on-site.",
 ];
 
 export function About() {
   const reduce = useReducedMotion();
-  const tokens = LEFT_COPY.replace(/\.$/, "").split(" ");
+  const tokens = HEADLINE.replace(/\.$/, "").split(" ");
 
   return (
     <section
       aria-labelledby="about-heading"
-      className="border-t border-border/35 bg-background py-16 md:py-32"
+      className="scroll-mt-24 border-t border-border/35 bg-background py-16 md:py-32"
       id="about"
     >
       <div className="mx-auto w-full max-w-7xl px-6 md:px-12">
         <div className="grid gap-14 md:grid-cols-2 md:items-start md:gap-20">
-
           {/* ── Left: headline + milestone timeline ── */}
           <div className="space-y-10">
             <Eyebrow>01 — About</Eyebrow>
@@ -41,7 +46,11 @@ export function About() {
               {!reduce ? (
                 tokens.map((word, idx) => (
                   <span
-                    className={idx === tokens.length - 1 ? "mr-0 inline-block pb-4" : "mr-[0.45ch] inline-block pb-4"}
+                    className={
+                      idx === tokens.length - 1
+                        ? "mr-0 inline-block pb-4"
+                        : "mr-[0.45ch] inline-block pb-4"
+                    }
                     key={`${word}-${idx}`}
                   >
                     <span className="inline-block overflow-hidden">
@@ -62,11 +71,10 @@ export function About() {
                   </span>
                 ))
               ) : (
-                LEFT_COPY
+                HEADLINE
               )}
             </h2>
 
-            {/* ── Vertical milestone timeline ── */}
             <div className="relative pl-6">
               <div
                 aria-hidden
@@ -87,7 +95,11 @@ export function About() {
                     className="flex items-start gap-4"
                     initial={{ opacity: reduce ? 1 : 0, x: reduce ? 0 : -12 }}
                     key={m.year}
-                    transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{
+                      duration: 0.5,
+                      delay: i * 0.08,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                     viewport={{ once: true, margin: "-6%" }}
                     whileInView={{ opacity: 1, x: 0 }}
                   >
@@ -101,28 +113,40 @@ export function About() {
             </div>
           </div>
 
-          {/* ── Right: copy + founder card ── */}
-          <div className="space-y-8">
-            <p className="text-muted">
-              Guided by founder {company.director}, Akshdeep Builder &amp; Developer has
-              consistently balanced aspiration with pragmatic delivery — orchestrating community
-              rhythms, allied consultants, and disciplined site reporting.
-            </p>
-            <p className="text-muted">
-              We believe residences should amplify Indian lifestyles with honest materials,
-              thoughtfully drawn floor plates, and ceremonies that commemorate every
-              handover — not just spreadsheets.
-            </p>
+          {/* ── Right: narrative + founder card + values ── */}
+          <div className="space-y-10">
+            <div className="space-y-5 text-muted">
+              <p>
+                {company.director} founded {company.name} in 2003. From our head office in Sector 7,
+                Kharghar, we plan, design, and build homes across Navi Mumbai. Our work focuses on
+                Panvel, Roadpali, Kalamboli, Vichimbe and Adhai Panvel.
+              </p>
+              <p>
+                We have delivered 10 residential projects. Three new redevelopment projects are
+                underway. We keep the same approach on every site — clear timelines, weekly
+                reviews, and honest paperwork at every step.
+              </p>
+            </div>
 
             {/* ── Founder card ── */}
             <div className="grid gap-6 md:grid-cols-[auto_1fr] md:items-center">
-              {/* Monogram frame (placeholder since /founder.jpg doesn't exist) */}
               <div className="relative w-fit">
-                {/* Corner bracket decoration */}
-                <span aria-hidden className="pointer-events-none absolute left-0 top-0 h-6 w-6 border-l-2 border-t-2 border-accent-gold/70" />
-                <span aria-hidden className="pointer-events-none absolute right-0 top-0 h-6 w-6 border-r-2 border-t-2 border-accent-gold/70" />
-                <span aria-hidden className="pointer-events-none absolute bottom-0 left-0 h-6 w-6 border-b-2 border-l-2 border-accent-gold/70" />
-                <span aria-hidden className="pointer-events-none absolute bottom-0 right-0 h-6 w-6 border-b-2 border-r-2 border-accent-gold/70" />
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute left-0 top-0 h-6 w-6 border-l-2 border-t-2 border-accent-gold/70"
+                />
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute right-0 top-0 h-6 w-6 border-r-2 border-t-2 border-accent-gold/70"
+                />
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute bottom-0 left-0 h-6 w-6 border-b-2 border-l-2 border-accent-gold/70"
+                />
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute bottom-0 right-0 h-6 w-6 border-b-2 border-r-2 border-accent-gold/70"
+                />
 
                 <div
                   className="flex h-[180px] w-[140px] items-center justify-center rounded-2xl border border-accent-gold/30 bg-gradient-to-b from-accent-deep via-surface to-background shadow-[0_16px_48px_rgba(0,0,0,0.3)]"
@@ -133,22 +157,33 @@ export function About() {
                 </div>
               </div>
 
-              <div className="space-y-4">
+              <div className="space-y-3">
                 <p className="font-accent text-xl italic leading-relaxed text-foreground/90">
-                  An organisation is only as steadfast as its founder — the details you see
-                  on-site are routed through Akshdeep&apos;s leadership daily.
+                  Every site we run reports up to the founder daily. The detail you see on-site is
+                  the detail he signs off.
                 </p>
                 <p className="text-sm text-muted">
                   {company.director} &mdash; {company.directorRole}
                 </p>
-                <Link
-                  className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.24em] text-accent-gold"
-                  data-cursor="grow"
-                  href="/about"
-                >
-                  Read Our Story <span aria-hidden>→</span>
-                </Link>
               </div>
+            </div>
+
+            {/* ── Values list ── */}
+            <div>
+              <h3 className="text-[11px] font-semibold uppercase tracking-[0.32em] text-accent-gold">
+                How we work
+              </h3>
+              <GoldDivider className="my-5" />
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {VALUES.map((sentence) => (
+                  <li
+                    className="rounded-2xl border border-border/55 bg-black/30 px-5 py-4 text-sm leading-relaxed text-muted"
+                    key={sentence}
+                  >
+                    {sentence}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
